@@ -16,17 +16,28 @@ body,
   display: flex;
   height: 100vh;
 }
+.stage {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+}
 .canvas {
   flex: 1;
   overflow: auto;
   padding: 32px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  cursor: grab;
 }
+.canvas.panning {
+  cursor: grabbing;
+  user-select: none;
+}
+/* Block + auto margins (not flex centering): a zoomed-in graph wider than the view must stay
+   scrollable to its left edge, which flex centering would clip. */
 .canvas svg {
+  display: block;
+  margin: 0 auto;
   max-width: none;
-  height: auto;
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
@@ -34,6 +45,34 @@ body,
 /* Clickable nodes/epics: Graphviz carries our ids onto the SVG groups. */
 .canvas svg [id] {
   cursor: pointer;
+}
+
+/* ---- zoom toolbar ---- */
+.zoom-bar {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 1;
+  display: flex;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+.zoom-bar button {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  border-radius: 6px;
+  min-width: 30px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.zoom-bar .zoom-label {
+  min-width: 52px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---- details panel ---- */

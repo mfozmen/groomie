@@ -52,6 +52,17 @@ describe('showGraph', () => {
     expect(root.querySelector('.panel-body')!.textContent).toContain('Click a node')
   })
 
+  it('adds the zoom toolbar over the canvas', async () => {
+    await showGraph(root, graph, render, () => {})
+    expect(root.querySelector('.stage .zoom-bar .zoom-label')!.textContent).toBe('100%')
+    expect(root.querySelector('.zoom-bar .zoom-fit')).toBeTruthy()
+  })
+
+  it('renders without a toolbar wiring when the renderer returns no SVG', async () => {
+    await showGraph(root, graph, () => '<p>nothing</p>', () => {})
+    expect(root.querySelector('.zoom-bar')!.children.length).toBe(0)
+  })
+
   it('falls back to “Groomie” when the graph has no issue key', async () => {
     await showGraph(root, { ...graph, issueKey: undefined }, render, () => {})
     expect(root.querySelector('.panel-head strong')!.textContent).toBe('Groomie')

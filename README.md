@@ -353,7 +353,7 @@ your breakdown baked in: epics as containers, stories/tasks/bugs nested, blocker
 
 ![The Groomie visualizer: a purple epic container holding blue tasks, green stories and a red bug, with blocker arrows, and a details panel on the right.](https://raw.githubusercontent.com/mfozmen/groomie/main/docs/visualizer.png)
 
-<sub>The `<ID>-groomed.html` output on synthetic demo data (Jira-default colours — epic purple, story green, task blue, bug red). Click a node for its acceptance criteria, tasks, or repro.</sub>
+<sub>The `<ID>-groomed.html` output on synthetic demo data (Jira-default colours — epic purple, story green, task blue, bug red). Click a node for its acceptance criteria, tasks, or repro; pinch or Ctrl/⌘ + scroll to zoom, drag to pan, and use the toolbar's −/+/100%/Fit.</sub>
 
 ## Requirements
 
