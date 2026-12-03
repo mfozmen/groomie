@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/mfozmen/groomie/compare/v1.1.1...v1.2.0) (2026-12-03)
+
+### Features
+
+* ask story title style and story issue type once, configurable later ([#63](https://github.com/mfozmen/groomie/issues/63)) ([db79b3e](https://github.com/mfozmen/groomie/commit/db79b3e234414ce86dcc66d73e5a8a56b05b0a2e))
+* groom from a described need by default ([#66](https://github.com/mfozmen/groomie/issues/66)) ([cc76c42](https://github.com/mfozmen/groomie/commit/cc76c42bbe371f820c2c059d4daf0dc4ae79763c)), closes [#64](https://github.com/mfozmen/groomie/issues/64) [#64](https://github.com/mfozmen/groomie/issues/64)
+
 ## [1.1.1](https://github.com/mfozmen/groomie/compare/v1.1.0...v1.1.1) (2026-10-21)
 
 ### Bug Fixes
