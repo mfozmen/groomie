@@ -95,9 +95,11 @@ answering every item below. Collect violations first; then fix them in **one bou
 - [ ] Nothing invented: every claim traces to the ticket, its links, or the research;
       ambiguities live in `## Open questions`, not in silently-invented requirements.
       *(guide: "Open questions")*
-- [ ] **Interactive need groom:** every `## Open questions` entry is one the user deferred — it
-      appears under `## Deferred` in `<ID>-need.md`; anything else should have been asked
-      (SKILL.md *Close the gaps*).
+- [ ] **Interactive need groom — fresh groom's own self-review only** (not revise / tasks /
+      standalone review, and not when the need file says `Mode: non-interactive`): every
+      `## Open questions` entry is either deferred by the user (listed under `## Deferred` in
+      `<ID>-need.md`) or the consolidated unconfirmable-technical-assumptions entry. **Report**
+      any other entry as a missed question — never delete it in the fix pass.
 - [ ] **Nothing unverified stated as fact:** each load-bearing claim — a specific system /
       table / endpoint / field, an "already works" assertion — rests on a source **other than
       the one asserting it** (code, other sources, links, comments, research). A claim the

@@ -426,7 +426,10 @@ PRD / design docs (a PRD the user pasted ranks with the ticket's own linked docs
 referee) → the issue's comments and changelog (later comments beat a stale description) → web for
 external or standards claims. **A source never verifies itself** — the ticket doesn't, a Confluence
 page groomed as the primary source doesn't, and neither does another ticket that merely repeats it;
-a load-bearing claim needs a source other than the one asserting it.
+a load-bearing claim needs a source other than the one asserting it. **Exception — a need's
+decisions:** what the user decided in the need record (who it is for, the goal, scope boundaries,
+constraints, priorities) is authoritative and never verified; only its statements about existing
+systems or today's behaviour are claims.
 
 | Verdict | What the breakdown does |
 | --- | --- |
@@ -483,6 +486,7 @@ revise/tasks reload it like any other:
 
 ```markdown
 # Need: <short title>
+Mode: non-interactive   <!-- only when Clarify / Close the gaps were skipped (agent, subagent) -->
 
 ## Need
 <the user's text, verbatim>
@@ -514,7 +518,9 @@ a new folder; a legacy JSON with no `sources[]` at all matches by its `issueKey`
 pre-multi-source breakdowns were always Jira-primary). A **need** primary's ref is its need file,
 so the same match applies; a new need whose slug hits an existing need folder is the **same**
 breakdown only when that file's `## Need` text says the same thing — otherwise it is a slug
-collision (below). The check is **best-effort, like everything else in the skill**: it is the
+collision (below). Because a retyped need can derive a different title, the need flow first
+compares against every `*/*-need.md` one level deep (SKILL.md step 1), not only the slug's folder;
+a reused need file keeps its `## Clarifications` and `## Deferred`. The check is **best-effort, like everything else in the skill**: it is the
 one-level glob above in the working directory, never a recursive sweep of a large tree — and
 when no match turns up, creating a fresh folder is the correct outcome, not a failure.
 Conversely, a slug collision with a **different** primary ref is a different

@@ -30,8 +30,10 @@ Work starts from a **need** — what the user wants, described in plain text —
 ```
 
 **Routing — by the first argument only:**
-- an existing breakdown id (a folder `<ID>/` holding `<ID>-groomed.json`) ⇒ re-groom it from its
-  recorded primary source (a need breakdown re-reads its `<ID>-need.md`);
+- an existing breakdown id (a folder `<ID>/` holding `<ID>-groomed.json`, or a legacy flat
+  `<ID>-groomed.json`) ⇒ re-groom it from its recorded primary source (a need breakdown re-reads
+  its `<ID>-need.md`). A lone slug-like token (`checkout-redesign-phase-2`) that matches no
+  breakdown is **not** a need: say no such breakdown exists and ask what to groom;
 - a source (below) ⇒ the **source flow**, exactly as described in the rest of this section —
   `/groomie PROJ-123 also check the export job` stays a source groom, the trailing text is
   research direction;
@@ -120,9 +122,13 @@ non-interactive split) live in the guide's *Sources* section; the flow:
   deadlock: skip them, record each as `unreachable` in `sources[]` (step 5), and carry them
   as one consolidated `## Open questions` entry.
 
-**Need flow:** there is no primary to fetch — derive a short title from the need, fix `<ID>` from
-it (next paragraph), and write `<ID>/<ID>-need.md` with the `## Need` text verbatim (guide →
-*Sources* → *The need record*) before going on; supporting sources are fetched as above.
+**Need flow:** there is no primary to fetch. First look for the **same need** already groomed:
+the existing `*/*-need.md` files one level deep whose `## Need` says the same thing — if one
+matches, that folder's `<ID>` is this breakdown and its file is **kept** (its `## Clarifications`
+and `## Deferred` stand; step 2b asks only what is still unanswered). Otherwise derive a short title
+from the need, fix `<ID>` from it (next paragraph), and write `<ID>/<ID>-need.md` with the
+`## Need` text verbatim (guide → *Sources* → *The need record*). Supporting sources are fetched as
+above.
 
 **Fix the breakdown's identity `<ID>` now** — it names the output folder and files and is what
 `revise`/`tasks`/`push`/`review` resolve by. **The primary source decides:** a Jira-issue
@@ -180,9 +186,13 @@ the style used in the breakdown JSON as `storyTitles` (guide → *JSON graph out
 Before researching, ask the user — **in one batch** — only what only they can answer: who it is
 for, the goal and why now, where the scope ends, constraints, priorities. Skip anything the need,
 the given sources, or a quick look at the code already answers; **never ask a technical fact** —
-research finds those. Record every answer under `## Clarifications` in `<ID>-need.md`; they are
-the need's claims from here on. Non-interactive (the `groomie` agent, any subagent): ask nothing
-and go on.
+research finds those. Include in the same batch, when the user gave no supporting source, *any
+doc, ticket or page I should read?* — this replaces step 3's thin-research question for a need.
+Record every answer under `## Clarifications` in `<ID>-need.md`. The user's **decisions** there —
+who it is for, the goal, scope, constraints, priorities — are **authoritative**: never verified,
+never turned into open questions. Only what the need or an answer says about **existing systems or
+today's behaviour** is a claim step 3 verifies. Non-interactive (the `groomie` agent, any
+subagent): ask nothing, add `Mode: non-interactive` under the need file's title, and go on.
 
 ### 3. Research & verify the feature
 
@@ -219,7 +229,8 @@ down honestly. When these inputs exist, using them is **not optional**:
 the user gave no supporting sources** —
 ask **once** whether the user has more sources (a PRD, a design doc, a related page) before
 grooming from so little; that is the one moment the answer changes the output. Never ask this
-on a well-sourced groom, and never in a non-interactive session (groom and flag instead).
+on a well-sourced groom, never in a non-interactive session (groom and flag instead), and never in
+the need flow (step 2b already asked).
 
 **Then verify, before you groom.** The rules — what counts as load-bearing, the source order, the
 three verdicts, the narrow premise-breaking bar, and the never-its-own-section rule — live in the
@@ -259,9 +270,12 @@ keeping the mode's no-code-read promise; an unresolved one is an open question, 
 
 After research, if it **contradicts** the need or its clarifications, or leaves a gap that would
 change a story, a task or the epic's scope, ask the user **once more, in one batch**, before
-grooming — and record the answers under `## Clarifications`. A need groom's plan carries **no open
-questions** except the ones the user explicitly defers ("decide later"); those go to
-`## Open questions` and to the need file's `## Deferred`. Non-interactive: no question — the gaps
+grooming — and record the answers under `## Clarifications`. In the need flow this batch **is**
+step 3's premise-breaking question too (never ask the same contradiction twice). A need groom's
+plan carries **no open questions** except the ones the user explicitly defers ("decide later") —
+those go to `## Open questions` and to the need file's `## Deferred` — and technical assumptions
+nothing in this session could confirm (no reachable code), which stay as step 3's one
+consolidated open question. Non-interactive: no question — the gaps
 become `## Open questions` exactly as in a source groom.
 
 ### 4. Groom

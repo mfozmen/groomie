@@ -30,8 +30,8 @@ Do exactly this:
    **supporting** source is skipped, recorded `unreachable` in `sources[]`, and carried as one
    consolidated `## Open questions` entry. The same applies to step 3's thin-research follow-up —
    never ask; groom and flag. For a **need**, skip *Clarify the need* and *Close the gaps* (both
-   interactive-only): write the need record, groom from the need and sources, and carry every gap
-   as `## Open questions`. **Read-only against Jira:** never create, edit, or transition issues. This
+   interactive-only): write the need record with `Mode: non-interactive`, groom from the need and
+   sources, and carry every gap as `## Open questions`. **Read-only against Jira:** never create, edit, or transition issues. This
    agent also **never runs `/groomie:push`** — writing a breakdown to Jira needs the user's
    interactive plan approval, which a subagent can't give, so push is main-thread-only.
    Do the skill's **step 2 capability probe** and **step 3 research & verification** to the full
