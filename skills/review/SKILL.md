@@ -46,11 +46,19 @@ review from memory.
    the message with the main skill's closing block** (step 5 of a fresh groom): the file
    paths last, plus the nothing-written-to-Jira note.
 
+6. **`--deep` — independent content review.** When the arguments carry `--deep`, after step 4
+   run the main skill's **step 7** (*Independent review*, `../groomie/SKILL.md`) on this breakdown:
+   dispatch the `groomie-reviewer` agent with the breakdown paths, `Primary:` / `Sources:` from
+   the JSON's `sources[]` (a need breakdown's `<ID>-need.md` is its primary), the mode, and the
+   repo roots you can identify (or none), then triage and apply exactly as step 7 says and add its
+   summary to the report. Same skip rule: no agent tool, or running as a subagent ⇒
+   `Independent review: skipped — <reason>`. Without `--deep`, nothing changes.
+
 ## Boundaries
 
 - **Read-only against Jira** — this skill never calls the Atlassian MCP and never pushes;
   fixes land only in the local files.
-- **The verification items are shape checks here.** You have no ticket and no research sources,
+- **The verification items are shape checks here** (without `--deep`). You have no ticket and no research sources,
   so the checklist's "nothing unverified stated as fact" / "contradictions read as both-sided
   open questions" items are judged on what the files say — never re-verify a claim, never open
   new research. (In the groom and revise flows, which do have both, they are backed by the

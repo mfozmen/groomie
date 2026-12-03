@@ -505,16 +505,62 @@ read the finished `.md` (and `.json`) top to bottom in *checking* mode and answe
 (the leak scan on each story, epic/task/bug shape, sections, diagram, self-containment).
 
 - **Clean** → report it in one line (`Self-review: clean — N stories, M tasks checked`), then
-  finish with the **closing block** (step 5): the file paths, last.
+  go on to **step 7**, which ends with the **closing block** (step 5): the file paths, last.
 - **Violations** → fix them in the **one bounded pass** the checklist defines (md + json
   together, keys stable, ledger untouched), regenerate the `.html`, re-run
   `scripts/check-graph.mjs`, re-print the corrected markdown, list what was fixed by key, and
-  finish with the **closing block** (step 5): the file paths, last.
+  go on to **step 7**, which ends with the **closing block** (step 5): the file paths, last.
   Anything needing new research or an unanswered judgment call is reported (or added to
   `## Open questions` if it is a genuine ambiguity) — never a second sweep.
 
 The same pass is available standalone as `/groomie:review <ID>` (the `review` skill) for
 breakdowns produced earlier. Never skip this step, and never present unreviewed output as final.
+
+### 7. Independent review (a reviewer that doesn't trust the groomer)
+
+Step 6 checks **shape** and is run by you, the author. Step 7 checks **content** with fresh eyes:
+dispatch the dedicated **`groomie-reviewer`** agent (never a general-purpose agent — it would
+review from its own idea of a good backlog) through the session's agent tool, with:
+
+```
+Breakdown: <ID>/<ID>-groomed.md, <ID>/<ID>-groomed.json
+Primary: <ID>/<ID>-need.md | <the primary source ref>
+Sources: <supporting refs from sources[], or none>
+Mode: full | stories
+Repos: <the repo roots research used, or none>
+Scope: <node keys — only from /groomie:tasks>
+```
+
+Give it **nothing else** — not your research notes, not the verification ledger: it re-reads the
+sources and the code itself. It returns `### F<n>` findings (category `audience | wrong | missing |
+unfounded | dependencies | placement | untestable`, target, severity, claim, evidence, fix) and a
+`Verdict:` line.
+
+**Skip it** — and put `Independent review: skipped — <reason>` in the closing block — when the
+session has no agent tool, or when you are yourself running as a subagent (the `groomie` agent:
+agents can't dispatch agents). Never block the groom on it.
+
+**Triage every finding — trust neither side.** Check the finding's evidence yourself:
+- **Confirmed** ⇒ apply its fix.
+- **Wrong** (the evidence doesn't hold, or its target isn't a node in the breakdown) ⇒ reject it
+  with a one-line reason.
+- **Needs the user** (a scope or priority call only they can make) ⇒ in an interactive need groom,
+  ask all of these in one batch (and record the answers in the need file); otherwise add each as
+  an `## Open questions` entry.
+- A finding without evidence was already invalid — reject it as `no evidence`.
+
+Apply all confirmed fixes in **one pass** — md + json together, keys stable, the `jira` ledger
+untouched — regenerate the `.html`, re-run `check-graph.mjs`, and run the step 6 checklist on the
+changed nodes only. **No second review round.** Zero findings ⇒ change nothing.
+
+Report in the conversation (never a document section), just before the closing block:
+
+```
+Independent review: N findings — A fixed, B rejected, C asked
+  fixed    S2 — audience: rewritten for on-call engineers (internal monitoring epic)
+  rejected T4 — placement: the job does live in api-service (src/jobs/export.ts:12)
+  asked    S5 — missing: …
+```
 
 ## Revise an existing breakdown
 
@@ -634,8 +680,9 @@ three files — not a fresh groom. Do NOT run steps 1–6; run this:
    if `node` can't run) and the **prose checklist** (`references/review-checklist.md`) over the
    **added tasks** and any section rewritten, one bounded fix pass. Then print a short summary
    (`added T# — <title>  blocks S# …`, plus anything the step-3 verification flagged) followed by the
-   updated markdown, and **end with the standard closing block** (step 5): the resolved location's
-   file paths last, plus the nothing-written-to-Jira note.
+   updated markdown, then run **step 7** (*Independent review*) with `Scope:` = the added task
+   keys and the stories they block, and **end with the standard closing block** (step 5): the
+   resolved location's file paths last, plus the nothing-written-to-Jira note.
 
 Read-only against Jira. Run in the main thread (or dispatch the `groomie` agent); never a
 general-purpose subagent.
