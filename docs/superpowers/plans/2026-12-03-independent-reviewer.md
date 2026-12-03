@@ -20,6 +20,7 @@
 - No review after `/groomie:revise`.
 
 - Audience: external product users vs internal teams; config `## Personas` apply only when the audience is the product's users.
+- Stories stay behaviours: the audience decides whose behaviour a story describes, never turns it into implementation (internal roles included).
 
 ## Review Focus
 
@@ -48,7 +49,7 @@
 
 **Files:** Modify `skills/groomie/references/breakdown-guide.md` (*User stories* persona rule ~L82-103), `skills/groomie/references/review-checklist.md` (persona items), `skills/groomie/SKILL.md` (step 4 core rules, one line)
 
-- [ ] **Step 1:** Guide: before the persona priority, an **Audience** paragraph — decide who uses what the epic delivers (product users vs internal teams), with the website vs monitoring example; the priority applies within that audience; config `## Personas` only for product-user epics; "our product" = what this epic delivers.
+- [ ] **Step 1:** Guide: before the persona priority, an **Audience** paragraph — decide who uses what the epic delivers (product users vs internal teams), with the website vs monitoring example; the priority applies within that audience; config `## Personas` only for product-user epics; "our product" = what this epic delivers; stories still describe behaviour that audience perceives — an internal role is never a pretext for implementation (✅ "as an on-call engineer, I am paged only for real failures" / ❌ "as a developer, I want logs tagged with env/service/version").
 - [ ] **Step 2:** Checklist: an item "story roles belong to the epic's audience (internal tooling ⇒ internal roles; config personas only for product-user epics)".
 - [ ] **Step 3:** SKILL.md step 4: one line — decide each epic's audience before writing its stories and say it in one line.
 - [ ] **Step 4:** Verify `npm test`; commit `feat: audience analysis before choosing story personas`.

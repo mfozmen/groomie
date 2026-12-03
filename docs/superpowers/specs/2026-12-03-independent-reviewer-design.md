@@ -51,7 +51,11 @@ a separate agent that doesn't trust the groomer — to check that what was opene
      support, data — e.g. a monitoring epic) — and flags stories whose role is the wrong
      audience. A whole epic written for the wrong audience is `high`; the fix rewrites the roles
      (and the stories' framing) for the right one. Added by the user: this distinction is easy to
-     get wrong and matters.
+     get wrong and matters. **Stories stay behaviours** (the user: "we focus on behaviours in
+     Groomie"): the audience only decides *whose* behaviour a story describes. An internal
+     audience never turns a story into implementation — "as an on-call engineer, I am paged only
+     for real failures" is a story; "tag logs with env/service/version" is a task. A story
+     whose internal role is a pretext for implementation is an `audience` finding too.
 4. **Findings format** (returned as the agent's final message, one per finding):
    `id`, `category` (one of the six above), `target` (node key or `epic`), `claim` (what is
    wrong), `evidence` (file:line, a source quote, or a ref — **required**; a finding without
@@ -76,7 +80,8 @@ a separate agent that doesn't trust the groomer — to check that what was opene
    applies **within that audience**: config `## Personas` only when the audience is the product's
    users; for internal tooling, roles come from the sources (e.g. "on-call engineer",
    "developer"), else a generic internal role. "Our product" in the persona rule means *what this
-   epic delivers*.
+   epic delivers*. Stories still describe behaviour that audience perceives, never how it is
+   built.
 
 ## Touches
 
