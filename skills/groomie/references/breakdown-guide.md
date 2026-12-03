@@ -107,6 +107,12 @@ blocker). Bugs are QA-tested whether they are technical or not.
   heading. The title alone must convey the work — keep it within Jira's 255-char summary
   limit and readable; tighten the wording rather than let it sprawl. If it won't fit or reads
   as two things at once, the story is too big — split it.
+  **Config `## Story titles` = `short`:** the title is instead a **short feature name** — a
+  noun phrase naming the capability (e.g. `Passwordless login`), no `As a …`, no trailing
+  period, written in the output language — and the full `As a <role>, I want <capability>, so
+  that <benefit>.` sentence becomes the **first line of the story body**, above the one-line
+  description. Every other story rule (persona, behavior-only, INVEST, AC, Test Cases) still
+  applies to that sentence. Default (absent) is `sentence`.
 - **Behavior and needs ONLY — never prescribe the solution.** A story says what the user
   needs and how the system should behave from their point of view. It must NOT direct
   engineering or design *how* to build it — no API/tech choices, no UI component names, no
@@ -273,7 +279,7 @@ Config lives in **two places, merged so settings accumulate:**
 - **Per-project** — `groomie.config.md` in the working directory (or the cwd's git repo root),
   layered on top of the global file. The merge is **by kind of setting**, so nothing global is
   silently lost:
-  - **Scalar settings** (Output language, Granularity, Documentation policy) — the per-project value
+  - **Scalar settings** (Output language, Granularity, Documentation policy, Story titles) — the per-project value
     wins when present; otherwise the global value; otherwise the default.
   - **List settings** (Repo → discipline, Disciplines, Personas, Issue types) — the **union** of the global and
     per-project entries; a per-project entry overrides a global entry on the **same key** (e.g. the same repo).
@@ -317,6 +323,9 @@ The file is plain markdown; Groomie reads these sections by heading (all optiona
 
 ## Issue types
 - story → New Feature
+
+## Story titles
+- short
 ```
 
 How each section maps onto the rules above:
@@ -352,6 +361,10 @@ How each section maps onto the rules above:
   filed as `New Feature`). It changes **only** the issue type on push (see *Jira write-back* →
   *Mapping*); the breakdown itself — keys, headings, the `story` kind in the `.json` — stays
   unchanged. A kind not listed keeps its default; an entry for any other kind is ignored.
+- **Story titles** — `sentence` (default) or `short`. `short` makes a story's title a short
+  feature name and moves the `As a …` sentence to the first body line (see *User stories* →
+  the title rule). Since the title is the Jira summary, this is what push files too. Any other
+  value is ignored.
 
 Apply only what a section provides; leave everything else at its default. Partial or unfamiliar
 content is ignored, not an error.
@@ -528,6 +541,8 @@ _groomie v<version> · <mode> breakdown_   <!-- version from .claude-plugin/plug
 ## Stories   <!-- omit this whole section when there's no user-facing behavior change -->
 
 ### S1 — As a <role>, I want <capability>, so that <benefit>.
+<!-- config `## Story titles` = short: `### S1 — <Short feature name>`, and the
+     `As a …, so that ….` sentence goes on the first body line, above the description -->
 
 <one-line description; link PRD / background docs if any>
 
@@ -854,7 +869,8 @@ against production during development.)
   an epic child only — Groomie never links a bug to a story (that's a QA decision made in Jira later).
 - **Edge → link:** `blocks`→Jira **"Blocks"** (*verify on demo Jira*). Skip a link that already exists
   between the two keys.
-- **Fields:** **summary** = the node title (a story's full `As a …` sentence; trim to Jira's summary
+- **Fields:** **summary** = the node title (a story's full `As a …` sentence, or its short feature
+  name under `## Story titles` = `short`; trim to Jira's summary
   limit and carry the overflow into the description). **description** = the node body — a story's
   description + Acceptance Criteria + Test Cases, a task's Implementation + Done when, a bug's
   repro/expected/actual. Description format (ADF vs wiki markup) is an MCP detail (*verify on demo

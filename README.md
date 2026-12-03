@@ -376,6 +376,7 @@ file:
 /groomie:config API specs go to Confluence as a separate task
 /groomie:config prefer fewer, larger tasks
 /groomie:config stories are New Feature issues in our Jira
+/groomie:config story titles shouldn't be "As a …" sentences
 ```
 
 **Output language** pins the language of the groomed breakdown — **default English**. It's decoupled
@@ -384,11 +385,11 @@ in the configured one (the structure — keys, `[Discipline]`, blockers, heading
 
 Config lives in two places: a **global** `~/.groomie/config.md` (applies to every project — a natural
 home for output language) and a per-project **`groomie.config.md`** at your repo root, layered on top.
-Per-project wins for single-value settings (output language, granularity, docs policy), and for the
+Per-project wins for single-value settings (output language, granularity, docs policy, story titles), and for the
 list settings (repo→discipline, disciplines, personas, issue types) it overrides only the matching entry — so a
 per-project section never erases the rest of your global map. Everything is optional — set nothing and Groomie
 behaves exactly as it does by default. The full set of settings (output language, repo→discipline map, disciplines, personas, documentation
-policy, granularity, Jira issue types) is what `/groomie:config` writes for you; the format is documented in
+policy, granularity, Jira issue types, story title style) is what `/groomie:config` writes for you; the format is documented in
 [`docs/groomie.config.example.md`](docs/groomie.config.example.md) if you ever want to hand-edit:
 
 ```markdown
@@ -421,6 +422,9 @@ policy, granularity, Jira issue types) is what `/groomie:config` writes for you;
 
 ## Issue types
 - story → New Feature
+
+## Story titles
+- short
 ```
 
 With this, a task whose work lands in a mapped repo gets the right `[Discipline]` from the map instead

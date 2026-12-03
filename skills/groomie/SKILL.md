@@ -233,7 +233,9 @@ Core rules (full detail in the guide):
 - **User stories** are **non-technical**, user-visible slices describing **behavior and
   needs only** — never solutions (no API/UI/design prescriptions). Keyed `S1`, `S2`, …
   (Jira-style). Title is the full `As a <role>, I want <capability>, so that <benefit>.`
-  sentence — **comma before *so that*, period at the end** — and the `<role>` must be a
+  sentence — **comma before *so that*, period at the end** (config `## Story titles` = `short`:
+  a short feature name is the title and this sentence is the first body line instead — the
+  guide's title rule) — and the `<role>` must be a
   **real user of our product** (never the end recipient / consumer of an outbound artifact;
   reframe that from our user's view). **Never invent the role name**: take it from the
   config's `## Personas` when defined, else a name the source actually uses (the ticket, its
@@ -591,12 +593,14 @@ local config files, never Jira. Run this:
 2. **Interpret the request** into one or more settings from the documented schema: **output language**,
    **repo → discipline** entry, **disciplines** vocabulary, **personas** vocabulary,
    **documentation policy**, **granularity**, **issue types** (kind → Jira issue type, e.g. "we use
-   New Feature instead of Story" ⇒ `story → New Feature`).
+   New Feature instead of Story" ⇒ `story → New Feature`), **story titles** (`sentence` / `short`,
+   e.g. "story titles shouldn't be As a … sentences" ⇒ `short`).
    If it maps to none of these, or is ambiguous, ask **one** clarifying question — never write a
    guessed or empty config.
 3. **Choose the file so the change actually takes effect (never a silent no-op).** Start from the
    **default scope by nature**: **global** (`~/.groomie/config.md`) for output language, granularity,
-   documentation policy, issue types (cross-project preferences / Jira-instance conventions); **per-project** (`groomie.config.md` in cwd / git
+   documentation policy, issue types, story titles (cross-project preferences / Jira-instance
+   conventions); **per-project** (`groomie.config.md` in cwd / git
    root) for the repo → discipline map, disciplines vocabulary, and personas vocabulary (specific
    to this repo set / product). The user
    may **override** in words: "just for this project" ⇒ per-project; "for all projects" / "everywhere"

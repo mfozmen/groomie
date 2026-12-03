@@ -5,7 +5,7 @@
   writes it for you (e.g. `/groomie:config outputs in Turkish`). This copy just shows the format.
   Config lives in two places, layered so nothing is lost: a GLOBAL `~/.groomie/config.md` (all
   projects) and a per-project `groomie.config.md` at your repo root on top. Per-project wins for
-  single-value settings (output language, granularity, docs policy); for list settings (repo→discipline,
+  single-value settings (output language, granularity, docs policy, story titles); for list settings (repo→discipline,
   disciplines, personas, issue types) it overrides only the matching entry, keeping the rest of the global list. Everything is
   OPTIONAL — delete any section (or the whole file) and Groomie keeps its default behavior. All names
   below are placeholders — replace them with your own.
@@ -53,3 +53,8 @@
 <!-- The Jira issue type /groomie:push creates per kind (epic, story, task, bug), when your Jira
      renames the standard ones. Unlisted kinds keep the default (Epic/Story/Task/Bug). -->
 - story → New Feature
+
+## Story titles
+<!-- `sentence` (default): a story's title is "As a <role>, I want …, so that …".
+     `short`: the title is a short feature name and that sentence moves to the description. -->
+- short
