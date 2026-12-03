@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.0](https://github.com/mfozmen/groomie/compare/v1.3.0...v1.4.0) (2026-12-03)
+
+### Features
+
+* user story as its own section; polish the details panel ([#68](https://github.com/mfozmen/groomie/issues/68)) ([e849ebe](https://github.com/mfozmen/groomie/commit/e849ebe219fc79ebf4d1c2ec3e681439cd4f1d52))
+
 ## [1.3.0](https://github.com/mfozmen/groomie/compare/v1.2.0...v1.3.0) (2026-12-03)
 
 ### Features
