@@ -79,10 +79,24 @@ blocker). Bugs are QA-tested whether they are technical or not.
   Each delivers something a user (or operator/admin) can perceive. If a "story" has no
   user-visible outcome, it's probably a task. **QA tests stories** — the Test Cases below
   are the basis QA runs.
+- **Decide the epic's audience first.** Before writing an epic's stories, decide **who actually
+  uses what this epic delivers** — from the sources and the code, never from habit:
+  - **Product users** — a customer-facing website or app: its real users (shoppers, store admins…).
+  - **Internal teams** — internal tooling, monitoring, pipelines, developer experience: developers,
+    on-call engineers, support, data analysts. A monitoring epic's users are the people who are
+    paged and read the dashboards, not the product's customers.
+  This is easy to get wrong and changes every story. Say it in one line in the conversation
+  (`Audience: E1 → on-call engineers (internal)`). "Our product" in the rules below means **what
+  this epic delivers**. **Stories stay behaviours** — the audience only decides *whose* behaviour a
+  story describes; an internal role is never a pretext for implementation:
+  - ✅ "As an on-call engineer, I am paged only for failures we must fix, so that alerts mean action."
+  - ❌ "As a developer, I want logs tagged with environment, service and version …" — that is a task.
 - **The persona is never invented — it follows the same traceability rule as everything
-  else.** Pick the story's `<role>` by this priority:
+  else.** Pick the story's `<role>` **within the epic's audience** by this priority:
   1. **Config `## Personas`** — when the merged config defines the org's persona vocabulary
-     (see *Per-project config* below), use the listed persona that best fits the actor.
+     (see *Per-project config* below) **and the audience is product users**, use the listed
+     persona that best fits the actor. For an internal-team audience skip this tier — the config
+     lists the product's personas, not the engineers'.
   2. **A role name the source actually uses** — the ticket, its linked product docs, or the
      **project's existing backlog**: research what `<role>`s already-filed stories in this
      project use (opportunistically, like all research — fan out to subagents when available,
@@ -93,7 +107,11 @@ blocker). Bugs are QA-tested whether they are technical or not.
      ("campaign supervisor", "content owner") *looks* more precise than `user`, but if no
      source names it, it is invented vocabulary — worse, not better. When the source genuinely
      distinguishes actors, keep them distinct with generic names ("admin" authors a rule,
-     "user" applies it) — never collapse a real actor distinction into one `user`.
+     "user" applies it) — never collapse a real actor distinction into one `user`. **For an
+     internal-team audience the generic names are the team roles themselves** — `developer`,
+     `on-call engineer`, `support agent`, `data analyst` — they are as generic as `user` /
+     `admin` are for product users, not invented titles; pick the one whose behaviour the story
+     describes.
 
   At every tier the `<role>` must be an actual user of *our* product. The **end recipient /
   consumer of an outbound artifact is not our user** — never write a story from their point
@@ -354,8 +372,10 @@ How each section maps onto the rules above:
 - **Disciplines** — the vocabulary this org uses for `[Discipline]` prefixes; prefer these names.
   Outside them, infer per project as usual.
 - **Personas** — the org's canonical persona vocabulary for story `<role>`s (tier 1 of the
-  persona rule in *User stories*): pick the listed persona that best fits the actor. Absent, or
-  none fits, fall back to a role name the source actually uses, else generic `user`.
+  persona rule in *User stories*): pick the listed persona that best fits the actor — **only for
+  epics whose audience is the product's users**; an internal-tooling epic ignores this list.
+  Absent, or none fits, fall back to a role name the source actually uses, else the audience's
+  generic role (`user`, or `developer` / `on-call engineer` … for an internal audience).
 - **Documentation policy** — turns the *out-of-repo docs* exception (see Technical tasks) from a
   maybe into an explicit rule: when the epic produces the artifact the policy names (e.g. API specs)
   and the policy says "separate task", emit that out-of-repo docs task. In-repo docs still stay

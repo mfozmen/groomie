@@ -31,7 +31,9 @@ Do exactly this:
    consolidated `## Open questions` entry. The same applies to step 3's thin-research follow-up —
    never ask; groom and flag. For a **need**, skip *Clarify the need* and *Close the gaps* (both
    interactive-only): write the need record with `Mode: non-interactive`, groom from the need and
-   sources, and carry every gap as `## Open questions`. **Read-only against Jira:** never create, edit, or transition issues. This
+   sources, and carry every gap as `## Open questions`. **Skip step 7** (*Independent review*) —
+   you are a subagent and can't dispatch the reviewer — and say
+   `Independent review: skipped — running as a subagent` just before the closing block. **Read-only against Jira:** never create, edit, or transition issues. This
    agent also **never runs `/groomie:push`** — writing a breakdown to Jira needs the user's
    interactive plan approval, which a subagent can't give, so push is main-thread-only.
    Do the skill's **step 2 capability probe** and **step 3 research & verification** to the full

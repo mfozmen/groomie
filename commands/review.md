@@ -1,5 +1,5 @@
 ---
-description: "Review an existing Groomie breakdown against the grooming contract — leak scan, shape, sections, diagram — and fix violations in one bounded pass. Usage: /groomie:review <ID>"
+description: "Review an existing Groomie breakdown against the grooming contract — leak scan, shape, sections, diagram — and fix violations in one bounded pass; --deep adds an independent content review. Usage: /groomie:review <ID> [--deep]"
 ---
 
 Review an existing groomed breakdown. Arguments: `$ARGUMENTS`
@@ -18,6 +18,7 @@ From `$ARGUMENTS`, take the breakdown id — the Jira key, or the slug of a no-J
 - The skill runs the canonical checklist (`skills/groomie/references/review-checklist.md`),
   fixes violations in ONE bounded pass (md + json together, regenerated html, check-graph
   re-run), and reports what changed — or that the breakdown is clean.
+- `--deep` in `$ARGUMENTS` also runs the independent content review (the review skill's step 6).
 - Read-only against Jira — never pushes. If the breakdown was already pushed, the report
   includes a drift warning.
 

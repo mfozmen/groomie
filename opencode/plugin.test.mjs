@@ -51,6 +51,13 @@ test("registers the bundled skills directory, commands and subagent", async () =
   assert.match(config.agent.groomie.prompt, /You are \*\*Groomie\*\* running as a subagent/)
   assert.doesNotMatch(config.agent.groomie.prompt, /(?:^|\n)name: groomie(?:\r?\n|$)/)
   assert.doesNotMatch(config.agent.groomie.prompt, /(?:^|\n)description: >-/)
+
+  const reviewer = config.agent["groomie-reviewer"]
+  assert.equal(reviewer.mode, "subagent")
+  assert.equal(reviewer.description.startsWith("Independently review"), true)
+  assert.match(reviewer.prompt, /running inside OpenCode/)
+  assert.match(reviewer.prompt, /You are the \*\*Groomie reviewer\*\*/)
+  assert.doesNotMatch(reviewer.prompt, /(?:^|\n)name: groomie-reviewer(?:\r?\n|$)/)
 })
 
 test("does not overwrite user-provided skills, commands or agent", async () => {
@@ -58,12 +65,13 @@ test("does not overwrite user-provided skills, commands or agent", async () => {
   const config = await configure({
     skills: { paths: [customSkillPath] },
     command: { groomie: { template: "custom" } },
-    agent: { groomie: { description: "custom" } },
+    agent: { groomie: { description: "custom" }, "groomie-reviewer": { description: "mine" } },
   })
 
   assert.deepEqual(config.skills.paths, [customSkillPath, skillsDir])
   assert.equal(config.command.groomie.template, "custom")
   assert.equal(config.agent.groomie.description, "custom")
+  assert.equal(config.agent["groomie-reviewer"].description, "mine")
 })
 
 test("registers skills only when the directory exists", async () => {
