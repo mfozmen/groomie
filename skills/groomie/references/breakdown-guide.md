@@ -79,10 +79,24 @@ blocker). Bugs are QA-tested whether they are technical or not.
   Each delivers something a user (or operator/admin) can perceive. If a "story" has no
   user-visible outcome, it's probably a task. **QA tests stories** — the Test Cases below
   are the basis QA runs.
+- **Decide the epic's audience first.** Before writing an epic's stories, decide **who actually
+  uses what this epic delivers** — from the sources and the code, never from habit:
+  - **Product users** — a customer-facing website or app: its real users (shoppers, store admins…).
+  - **Internal teams** — internal tooling, monitoring, pipelines, developer experience: developers,
+    on-call engineers, support, data analysts. A monitoring epic's users are the people who are
+    paged and read the dashboards, not the product's customers.
+  This is easy to get wrong and changes every story. Say it in one line in the conversation
+  (`Audience: E1 → on-call engineers (internal)`). "Our product" in the rules below means **what
+  this epic delivers**. **Stories stay behaviours** — the audience only decides *whose* behaviour a
+  story describes; an internal role is never a pretext for implementation:
+  - ✅ "As an on-call engineer, I am paged only for failures we must fix, so that alerts mean action."
+  - ❌ "As a developer, I want logs tagged with environment, service and version …" — that is a task.
 - **The persona is never invented — it follows the same traceability rule as everything
-  else.** Pick the story's `<role>` by this priority:
+  else.** Pick the story's `<role>` **within the epic's audience** by this priority:
   1. **Config `## Personas`** — when the merged config defines the org's persona vocabulary
-     (see *Per-project config* below), use the listed persona that best fits the actor.
+     (see *Per-project config* below) **and the audience is product users**, use the listed
+     persona that best fits the actor. For an internal-team audience skip this tier — the config
+     lists the product's personas, not the engineers'.
   2. **A role name the source actually uses** — the ticket, its linked product docs, or the
      **project's existing backlog**: research what `<role>`s already-filed stories in this
      project use (opportunistically, like all research — fan out to subagents when available,

@@ -298,7 +298,9 @@ Core rules (full detail in the guide):
   sentence — **comma before *so that*, period at the end** (style `short` — config `## Story titles` on a fresh
   groom, the breakdown's recorded `storyTitles` on revise/tasks: a short feature name is the title and this sentence moves to a `**User Story**` section below the description instead — the
   guide's title rule) — and the `<role>` must be a
-  **real user of our product** (never the end recipient / consumer of an outbound artifact;
+  **real user of what the epic delivers** — **decide each epic's audience first** (product users
+  vs internal teams such as developers or on-call; guide → *Decide the epic's audience first*) and
+  say it in one line; config personas apply only to product-user epics (never the end recipient / consumer of an outbound artifact;
   reframe that from our user's view). **Never invent the role name**: take it from the
   config's `## Personas` when defined, else a name the source actually uses (the ticket, its
   docs, or roles found in the project's already-filed stories — research opportunistically),
