@@ -61,7 +61,8 @@ describe('showGraph', () => {
     }
     await showGraph(root, g, render, () => {})
     root.querySelector('#T1 text')!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
-    expect(root.querySelector('.panel-body .user-story')!.textContent).toBe('User story: As a user, I want x, so that y.')
+    expect(root.querySelector('.panel-body .user-story')!.textContent).toBe('As a user, I want x, so that y.')
+    expect(root.querySelector('.panel-body p')!.textContent).toBe('More.')
   })
 
   it('adds the zoom toolbar over the canvas', async () => {

@@ -49,8 +49,8 @@ like "Authentication" (which never closes).
 
 The title carries the full user-story sentence (within Jira's summary length). (Under
 `storyTitles: "short"` the same story would be `### S1 — Account registration`, with the
-`**User story:** As a user, …` sentence as the first body line and a blank line before the
-description — everything else identical.) Note this
+description first and the `As a user, …` sentence under a `**User Story**` section before
+Acceptance Criteria — everything else identical.) Note this
 example describes **only behavior and needs** — nothing about REST APIs, screens, or
 widgets. Body: a short description, then Acceptance Criteria, then concrete Test Cases —
 both required.

@@ -296,7 +296,7 @@ Core rules (full detail in the guide):
   needs only** — never solutions (no API/UI/design prescriptions). Keyed `S1`, `S2`, …
   (Jira-style). Title is the full `As a <role>, I want <capability>, so that <benefit>.`
   sentence — **comma before *so that*, period at the end** (style `short` — config `## Story titles` on a fresh
-  groom, the breakdown's recorded `storyTitles` on revise/tasks: a short feature name is the title and this sentence is the first body line instead — the
+  groom, the breakdown's recorded `storyTitles` on revise/tasks: a short feature name is the title and this sentence moves to a `**User Story**` section below the description instead — the
   guide's title rule) — and the `<role>` must be a
   **real user of our product** (never the end recipient / consumer of an outbound artifact;
   reframe that from our user's view). **Never invent the role name**: take it from the

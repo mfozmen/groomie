@@ -18,28 +18,31 @@ const para = (label: string, text?: string | null): string =>
 const lines = (text?: string | null): string[] => (text ?? '').split('\n').filter((l) => l.trim())
 const prose = (text?: string | null): string => lines(text).map((l) => `<p>${esc(l)}</p>`).join('')
 
-// Under short titles the story sentence is the description's first line; label it.
+// Under short titles the story sentence is the description's first line: show the description
+// first and the sentence as its own section, like the AC below it.
 const storyProse = (text: string | undefined, storyTitles?: string): string => {
   if (storyTitles !== 'short') return prose(text)
   const [first, ...rest] = lines(text)
   if (!first) return ''
-  return `<p class="user-story"><em>User story:</em> ${esc(first)}</p>${rest.map((l) => `<p>${esc(l)}</p>`).join('')}`
+  return `${rest.map((l) => `<p>${esc(l)}</p>`).join('')}<h4>User Story</h4><blockquote class="user-story">${esc(first)}</blockquote>`
 }
+
+const head = (kind: string, text: string) => `<h2 class="kind kind-${kind}">${text}</h2>`
 
 export function detailsHtml(node: GroomNode, storyTitles?: string): string {
   switch (node.kind) {
     case 'epic':
-      return `<h2>${esc(node.id)} · Epic</h2><h3>${esc(node.title)}</h3>${prose(node.description)}${para('Business value', node.businessValue)}${para('Design', node.design)}`
+      return `${head('epic', `${esc(node.id)} · Epic`)}<h3>${esc(node.title)}</h3>${prose(node.description)}${para('Business value', node.businessValue)}${para('Design', node.design)}`
     case 'story':
-      return `<h2>${esc(node.id)} · Story</h2><h3>${esc(node.title)}</h3>${storyProse(node.description, storyTitles)}${list('Acceptance Criteria', node.acceptanceCriteria)}${list('Test Cases', node.testCases)}${list('Links', node.links)}`
+      return `${head('story', `${esc(node.id)} · Story`)}<h3>${esc(node.title)}</h3>${storyProse(node.description, storyTitles)}${list('Acceptance Criteria', node.acceptanceCriteria)}${list('Test Cases', node.testCases)}${list('Links', node.links)}`
     case 'task': {
       const discipline = node.discipline ? ` <span class="badge">${esc(node.discipline)}</span>` : ''
       const estimate =
         typeof node.estimate === 'number' ? ` <span class="badge est">${node.estimate}</span>` : ''
-      return `<h2>${esc(node.id)} · Task${discipline}${estimate}</h2><h3>${esc(node.title)}</h3>${list('Implementation', node.implementation)}${list('Done when', node.doneWhen)}`
+      return `${head('task', `${esc(node.id)} · Task${discipline}${estimate}`)}<h3>${esc(node.title)}</h3>${list('Implementation', node.implementation)}${list('Done when', node.doneWhen)}`
     }
     case 'bug':
-      return `<h2>${esc(node.id)} · Bug</h2><h3>${esc(node.title)}</h3>${para('Repro', node.repro)}${para('Expected', node.expected)}${para('Actual', node.actual)}`
+      return `${head('bug', `${esc(node.id)} · Bug`)}<h3>${esc(node.title)}</h3>${para('Repro', node.repro)}${para('Expected', node.expected)}${para('Actual', node.actual)}`
     default: {
       // The JSON is cast, not validated — an unknown kind still gets a minimal, safe card.
       const n = node as { id: string; title?: string }

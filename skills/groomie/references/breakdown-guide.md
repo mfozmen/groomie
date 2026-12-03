@@ -110,10 +110,10 @@ blocker). Bugs are QA-tested whether they are technical or not.
   **Config `## Story titles` = `short`:** the title is instead a **short feature name** — a
   noun phrase naming the capability (e.g. `Passwordless login`), no `As a …`, no trailing
   period, written in the output language — and the full `As a <role>, I want <capability>, so
-  that <benefit>.` sentence becomes the **first line of the story body**, labelled
-  `**User story:** As a …` and followed by a blank line before the one-line description (in the
-  JSON: the bare sentence is the first line of the story's `description`, a newline, then the
-  description — the visualizer adds the label). `User story:` is a fixed English label, like
+  that <benefit>.` sentence moves into the body as its own **`**User Story**`** section, right
+  after the one-line description and before `**Acceptance Criteria**` (in the JSON: the bare
+  sentence is the first line of the story's `description`, a newline, then the description — the
+  visualizer renders the same order). `User Story` is a fixed English heading, like
   `Acceptance Criteria`, untranslated under `## Output language`. Every other story
   rule (persona, behavior-only, INVEST, AC, Test Cases) still applies to that sentence. Default
   (absent) is `sentence`. The style is **chosen at groom time and recorded in the breakdown**
@@ -371,7 +371,7 @@ How each section maps onto the rules above:
   *Push to Jira* step 2) — nobody needs to set it by hand. Changing it later affects only newly
   created issues: an UPDATE never changes an already-pushed issue's type.
 - **Story titles** — `sentence` (default) or `short`. `short` makes a story's title a short
-  feature name and moves the `As a …` sentence to the first body line (see *User stories* →
+  feature name and moves the `As a …` sentence to a `**User Story**` section below the description (see *User stories* →
   the title rule). Since the title is the Jira summary, this is what push files too. Any other
   value is ignored. Groomie **asks this on the first groom** and writes it itself (SKILL.md step 2).
 
@@ -581,7 +581,7 @@ _groomie v<version> · <mode> breakdown_   <!-- version from .claude-plugin/plug
 
 ### S1 — As a <role>, I want <capability>, so that <benefit>.
 <!-- config `## Story titles` = short: `### S1 — <Short feature name>`, and the
-     `**User story:** As a …, so that ….` on the first body line, a blank line, then the description -->
+     the description, then a `**User Story**` section holding `As a …, so that ….`, then AC -->
 
 <one-line description; link PRD / background docs if any>
 
@@ -918,8 +918,8 @@ against production during development.)
 - **Fields:** **summary** = the node title (a story's full `As a …` sentence, or its short feature
   name under `## Story titles` = `short`; trim to Jira's summary
   limit and carry the overflow into the description). **description** = the node body — a story's
-  description + Acceptance Criteria + Test Cases (under `storyTitles: "short"` it opens with the
-  labelled `User story:` line and a blank line, as in the `.md`), a task's Implementation + Done when, a bug's
+  description + Acceptance Criteria + Test Cases (under `storyTitles: "short"` the description is
+  followed by the `User Story` section, as in the `.md`), a task's Implementation + Done when, a bug's
   repro/expected/actual. Description format (ADF vs wiki markup) is an MCP detail (*verify on demo
   Jira*).
 - **Epic description carries a dependency map.** After the epic's `Description` + `Business Value`
