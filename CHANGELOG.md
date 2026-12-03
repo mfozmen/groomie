@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.0](https://github.com/mfozmen/groomie/compare/v1.5.0...v1.6.0) (2026-12-03)
+
+### Features
+
+* **push:** stop appending a dependency map to the epic description ([#70](https://github.com/mfozmen/groomie/issues/70)) ([1b93f8a](https://github.com/mfozmen/groomie/commit/1b93f8a8299e259766ba2e36dd1b307f01f59909))
+
 ## [1.5.0](https://github.com/mfozmen/groomie/compare/v1.4.0...v1.5.0) (2026-12-03)
 
 ### Features
