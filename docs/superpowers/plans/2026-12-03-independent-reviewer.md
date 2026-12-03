@@ -12,12 +12,14 @@
 
 ## Global Constraints
 
-- Agent name `groomie-reviewer`; categories exactly `wrong | missing | unfounded | dependencies | placement | untestable`; severity `high | low`; a finding without `evidence` is dropped.
+- Agent name `groomie-reviewer`; categories exactly `wrong | missing | unfounded | dependencies | placement | untestable | audience`; severity `high | low`; a finding without `evidence` is dropped.
 - The reviewer never edits files and never touches Jira. It is given the breakdown, the need/primary source, the supporting refs, the mode and the repo roots, and **not** the groomer's research notes.
 - Triage outcomes: `fixed` / `rejected` (one-line reason) / `asked` (interactive need groom) or open question otherwise. One fix pass, no second review round.
 - Summary line: `Independent review: N findings — A fixed, B rejected, C asked`.
 - Skip line: `Independent review: skipped — <reason>`; never blocks the groom.
 - No review after `/groomie:revise`.
+
+- Audience: external product users vs internal teams; config `## Personas` apply only when the audience is the product's users.
 
 ## Review Focus
 
@@ -25,7 +27,8 @@
 2. The reviewer returns zero findings: the summary says `0 findings` and nothing is rewritten (Task 2).
 3. A finding targets a node key that doesn't exist: rejected as `unknown target`, never applied (Task 2 triage).
 4. A user-provided OpenCode `agent["groomie-reviewer"]` must not be overwritten (Task 3 test).
-5. A `/groomie:review --deep` on a breakdown whose sources are unreachable: the reviewer reviews against what it can reach and says so; it does not stop (Task 1 rule).
+5. An internal-tooling epic (monitoring) under a config whose `## Personas` lists customer roles: stories must use internal roles, and the reviewer flags customer roles as `audience` (Task 1 + Task 4).
+6. A `/groomie:review --deep` on a breakdown whose sources are unreachable: the reviewer reviews against what it can reach and says so; it does not stop (Task 1 rule).
 
 ---
 
@@ -37,9 +40,18 @@
 - Produces: the dispatch contract Task 2 fills: `Breakdown: <md path>, <json path>` · `Primary: <need file | source ref>` · `Sources: <refs>` · `Mode: full|stories` · `Repos: <roots>` · optional `Scope: <node keys>` (tasks flow). Its final message is a findings list: one `### F<n>` block per finding, fields `category`, `target`, `severity`, `claim`, `evidence`, `fix`, then the line `Verdict: <one line>`.
 
 - [ ] **Step 1:** Frontmatter `name: groomie-reviewer`, a `description` starting "Independently review ONE Groomie breakdown's content", read-only.
-- [ ] **Step 2:** Body: role (skeptical reviewer, trust nothing the breakdown says); inputs (the dispatch contract); what to read first (the guide's story/task rules from the groomie skill's `references/breakdown-guide.md`, the sources, the code); the six categories with one line each from the spec; evidence rule; "content, not shape"; scope rule for `Scope:`; unreachable sources ⇒ review against what is reachable and say so in the verdict (Review Focus 5); never edit, never Jira; the exact output format.
+- [ ] **Step 2:** Body: role (skeptical reviewer, trust nothing the breakdown says); inputs (the dispatch contract); what to read first (the guide's story/task rules from the groomie skill's `references/breakdown-guide.md`, the sources, the code); the seven categories with one line each from the spec — `audience` first: derive the epic's real audience from the sources and code before reading the stories; evidence rule; "content, not shape"; scope rule for `Scope:`; unreachable sources ⇒ review against what is reachable and say so in the verdict (Review Focus 5); never edit, never Jira; the exact output format.
 - [ ] **Step 3:** Verify: `npm test` passes (no test reads this file yet); `grep -c "Verdict:" agents/groomie-reviewer.md` ≥ 1.
 - [ ] **Step 4:** Commit `feat: groomie-reviewer agent`.
+
+### Task 4: Groom-time audience analysis (guide + checklist + SKILL)
+
+**Files:** Modify `skills/groomie/references/breakdown-guide.md` (*User stories* persona rule ~L82-103), `skills/groomie/references/review-checklist.md` (persona items), `skills/groomie/SKILL.md` (step 4 core rules, one line)
+
+- [ ] **Step 1:** Guide: before the persona priority, an **Audience** paragraph — decide who uses what the epic delivers (product users vs internal teams), with the website vs monitoring example; the priority applies within that audience; config `## Personas` only for product-user epics; "our product" = what this epic delivers.
+- [ ] **Step 2:** Checklist: an item "story roles belong to the epic's audience (internal tooling ⇒ internal roles; config personas only for product-user epics)".
+- [ ] **Step 3:** SKILL.md step 4: one line — decide each epic's audience before writing its stories and say it in one line.
+- [ ] **Step 4:** Verify `npm test`; commit `feat: audience analysis before choosing story personas`.
 
 ### Task 2: Skill step 7, tasks flow, `--deep` review
 

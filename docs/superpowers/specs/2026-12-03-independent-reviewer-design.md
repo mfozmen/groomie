@@ -46,6 +46,12 @@ a separate agent that doesn't trust the groomer — to check that what was opene
    - **Dependencies:** a wrong or missing `blocks` edge or sequencing.
    - **Placement:** a task in the wrong repo or discipline.
    - **Untestable:** an AC or Done-when that can't be checked.
+   - **Audience:** the reviewer derives, on its own, **who actually uses what this epic delivers**
+     — external product users (a website's customers) or internal teams (developers, on-call,
+     support, data — e.g. a monitoring epic) — and flags stories whose role is the wrong
+     audience. A whole epic written for the wrong audience is `high`; the fix rewrites the roles
+     (and the stories' framing) for the right one. Added by the user: this distinction is easy to
+     get wrong and matters.
 4. **Findings format** (returned as the agent's final message, one per finding):
    `id`, `category` (one of the six above), `target` (node key or `epic`), `claim` (what is
    wrong), `evidence` (file:line, a source quote, or a ref — **required**; a finding without
@@ -65,9 +71,16 @@ a separate agent that doesn't trust the groomer — to check that what was opene
 8. **`/groomie:review <ID> --deep`** dispatches the same reviewer on an existing breakdown and runs
    the same triage, so earlier breakdowns can get a content review too.
 
+9. **Groom-time audience analysis** (the groomer, before writing stories): decide each epic's
+   audience the same way and say it in one line in the conversation. The persona priority then
+   applies **within that audience**: config `## Personas` only when the audience is the product's
+   users; for internal tooling, roles come from the sources (e.g. "on-call engineer",
+   "developer"), else a generic internal role. "Our product" in the persona rule means *what this
+   epic delivers*.
+
 ## Touches
 
-`agents/groomie-reviewer.md` (new); `skills/groomie/SKILL.md` (step 7, tasks flow, closing
+`agents/groomie-reviewer.md` (new); `references/breakdown-guide.md` + `review-checklist.md` (audience analysis, persona rule); `skills/groomie/SKILL.md` (step 7, tasks flow, closing
 block); `skills/review/SKILL.md` (`--deep`); `opencode/plugin.js` + `plugin.test.mjs` (register the
 second agent); `agents/groomie.md` (note: step 7 is skipped inside the agent); commands
 `groomie`/`full`/`stories`/`tasks`/`review` + opencode copies (one line each); README.
