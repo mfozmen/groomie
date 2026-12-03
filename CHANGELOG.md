@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0](https://github.com/mfozmen/groomie/compare/v1.2.0...v1.3.0) (2026-12-03)
+
+### Features
+
+* **visualizer:** zoom and pan the graph ([#67](https://github.com/mfozmen/groomie/issues/67)) ([dfeba97](https://github.com/mfozmen/groomie/commit/dfeba97a24e952a68af5c0d0b85b59395a21e6e0))
+
 ## [1.2.0](https://github.com/mfozmen/groomie/compare/v1.1.1...v1.2.0) (2026-12-03)
 
 ### Features
