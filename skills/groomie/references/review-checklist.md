@@ -50,8 +50,9 @@ answering every item below. Collect violations first; then fix them in **one bou
       *(guide: "User stories" → the persona priority rule)*
 - [ ] Title is the full sentence `As a <role>, I want <capability>, so that <benefit>.` —
       comma before *so that*, period at the end, within Jira's 255-char summary limit.
-      **Config `## Story titles` = `short`:** the title is a short feature name instead, and
-      that sentence (same rules) is the first body line.
+      **Breakdown JSON `storyTitles: "short"`** (the style recorded at groom time — not the live
+      config): the title is a short feature name instead, and that sentence (same rules) is the
+      first body line / first line of the JSON `description`.
 - [ ] Each story = **one** capability (INVEST). Two bundling shapes to catch: **two actions**
       ("edit **or** delete") **and two surfaces/scopes** (`in both … and …`, `across … and …`) —
       a single verb does **not** make it one story. Split unless shipping one alone would be a

@@ -111,8 +111,11 @@ blocker). Bugs are QA-tested whether they are technical or not.
   noun phrase naming the capability (e.g. `Passwordless login`), no `As a …`, no trailing
   period, written in the output language — and the full `As a <role>, I want <capability>, so
   that <benefit>.` sentence becomes the **first line of the story body**, above the one-line
-  description. Every other story rule (persona, behavior-only, INVEST, AC, Test Cases) still
-  applies to that sentence. Default (absent) is `sentence`.
+  description (in the JSON: the first line of the story's `description`). Every other story
+  rule (persona, behavior-only, INVEST, AC, Test Cases) still applies to that sentence. Default
+  (absent) is `sentence`. The style is **chosen at groom time and recorded in the breakdown**
+  (JSON `storyTitles`); revise, tasks and review follow the breakdown's recorded style — never
+  the live config — so one breakdown never mixes styles.
 - **Behavior and needs ONLY — never prescribe the solution.** A story says what the user
   needs and how the system should behave from their point of view. It must NOT direct
   engineering or design *how* to build it — no API/tech choices, no UI component names, no
@@ -362,7 +365,8 @@ How each section maps onto the rules above:
   *Mapping*); the breakdown itself — keys, headings, the `story` kind in the `.json` — stays
   unchanged. A kind not listed keeps its default; an entry for any other kind is ignored.
   Groomie **asks the story type on the first push** and writes this section itself (SKILL.md
-  *Push to Jira* step 2) — nobody needs to set it by hand.
+  *Push to Jira* step 2) — nobody needs to set it by hand. Changing it later affects only newly
+  created issues: an UPDATE never changes an already-pushed issue's type.
 - **Story titles** — `sentence` (default) or `short`. `short` makes a story's title a short
   feature name and moves the `As a …` sentence to the first body line (see *User stories* →
   the title rule). Since the title is the Jira summary, this is what push files too. Any other
@@ -695,7 +699,8 @@ that renders the breakdown as a graph. Emit it only when there is at least one n
   the epic subgraph gets a purple tint via a `style epic1 …` line.
 - **Labels carry the node's full title (like the HTML visualizer), not a short gist.** Build each
   label **in this order — the order matters**:
-  1. **Take** the node's own title: a story's whole `As a …, I want …, so that ….` sentence, a task's
+  1. **Take** the node's own title: a story's title (the whole `As a …, I want …, so that ….`
+     sentence, or its short feature name under `storyTitles: "short"`), a task's
      imperative title, an epic's name.
   2. **Sanitize** it — *before* inserting any markup — by removing the characters that break a quoted
      `["…"]` label: `"`, `#`, `<`, `>`, `|`, and backticks; replace `&` with `and`; collapse runs of
@@ -775,6 +780,11 @@ heading is unchanged); every non-epic node carries `epicId`. Edges are deduped.
 ```
 
 Rules:
+- **`storyTitles`** (top-level, optional) records the story title style the breakdown was groomed
+  with: `"short"` when the config's `## Story titles` was `short` at groom time; omitted (⇒
+  `sentence`) otherwise. Revise, tasks and review read it, not the config. Under `"short"` a story
+  node looks like `"title": "Passwordless login"`, `"description": "As a user, I want …, so that
+  ….\nLets users sign in without a password."`.
 - **`issueKey` holds the breakdown identity `<ID>`** — the Jira key, or the slug for a no-Jira
   groom (see *Sources*). The field name is kept for compatibility: the visualizer shows it as the
   panel title and older tooling reads it.
