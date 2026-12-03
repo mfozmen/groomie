@@ -56,6 +56,8 @@ export interface GroomEdge {
 export interface GroomedGraph {
   issueKey?: string
   mode?: 'full' | 'stories' | 'estimate'
+  // 'short': story titles are feature names and the description's first line is the user story
+  storyTitles?: 'sentence' | 'short'
   nodes: GroomNode[]
   edges: GroomEdge[]
 }

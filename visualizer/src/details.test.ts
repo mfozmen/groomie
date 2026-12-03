@@ -17,6 +17,30 @@ describe('detailsHtml', () => {
     expect(html).toContain('Design:')
   })
 
+  const shortStory = {
+    id: 'S1',
+    kind: 'story' as const,
+    epicId: 'E1',
+    title: 'Caller errors logged as warnings',
+    description: 'As an on-call engineer, I want caller errors as warnings, so that errors are real.\nSeparates caller mistakes from our failures.',
+  }
+
+  it('renders each description line as its own paragraph', () => {
+    const html = detailsHtml(shortStory)
+    expect(html).toContain('<p>As an on-call engineer, I want caller errors as warnings, so that errors are real.</p><p>Separates caller mistakes from our failures.</p>')
+  })
+
+  it('labels the user-story sentence when the breakdown uses short story titles', () => {
+    const html = detailsHtml(shortStory, 'short')
+    expect(html).toContain('<p class="user-story"><em>User story:</em> As an on-call engineer, I want caller errors as warnings, so that errors are real.</p><p>Separates caller mistakes from our failures.</p>')
+  })
+
+  it('does not label anything for sentence titles or non-story nodes', () => {
+    expect(detailsHtml({ ...shortStory, description: 'One line.' }, 'sentence')).not.toContain('User story')
+    expect(detailsHtml({ ...shortStory, description: undefined }, 'short')).not.toContain('User story')
+    expect(detailsHtml({ id: 'E1', kind: 'epic', title: 'E', description: 'As a user…' }, 'short')).not.toContain('User story')
+  })
+
   it('renders a story with AC, test cases and links; omits empty lists', () => {
     const html = detailsHtml({
       id: 'S1',

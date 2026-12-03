@@ -14,14 +14,24 @@ const para = (label: string, text?: string | null): string =>
   text ? `<p><em>${esc(label)}:</em> ${esc(text)}</p>` : ''
 
 // Unlabelled, unlike para(): a description is the node's own prose, not an annotated field.
-const prose = (text?: string | null): string => (text ? `<p>${esc(text)}</p>` : '')
+// One paragraph per line — the JSON keeps paragraph breaks as newlines.
+const lines = (text?: string | null): string[] => (text ?? '').split('\n').filter((l) => l.trim())
+const prose = (text?: string | null): string => lines(text).map((l) => `<p>${esc(l)}</p>`).join('')
 
-export function detailsHtml(node: GroomNode): string {
+// Under short titles the story sentence is the description's first line; label it.
+const storyProse = (text: string | undefined, storyTitles?: string): string => {
+  if (storyTitles !== 'short') return prose(text)
+  const [first, ...rest] = lines(text)
+  if (!first) return ''
+  return `<p class="user-story"><em>User story:</em> ${esc(first)}</p>${rest.map((l) => `<p>${esc(l)}</p>`).join('')}`
+}
+
+export function detailsHtml(node: GroomNode, storyTitles?: string): string {
   switch (node.kind) {
     case 'epic':
       return `<h2>${esc(node.id)} · Epic</h2><h3>${esc(node.title)}</h3>${prose(node.description)}${para('Business value', node.businessValue)}${para('Design', node.design)}`
     case 'story':
-      return `<h2>${esc(node.id)} · Story</h2><h3>${esc(node.title)}</h3>${prose(node.description)}${list('Acceptance Criteria', node.acceptanceCriteria)}${list('Test Cases', node.testCases)}${list('Links', node.links)}`
+      return `<h2>${esc(node.id)} · Story</h2><h3>${esc(node.title)}</h3>${storyProse(node.description, storyTitles)}${list('Acceptance Criteria', node.acceptanceCriteria)}${list('Test Cases', node.testCases)}${list('Links', node.links)}`
     case 'task': {
       const discipline = node.discipline ? ` <span class="badge">${esc(node.discipline)}</span>` : ''
       const estimate =

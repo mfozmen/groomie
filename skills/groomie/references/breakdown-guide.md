@@ -110,8 +110,11 @@ blocker). Bugs are QA-tested whether they are technical or not.
   **Config `## Story titles` = `short`:** the title is instead a **short feature name** — a
   noun phrase naming the capability (e.g. `Passwordless login`), no `As a …`, no trailing
   period, written in the output language — and the full `As a <role>, I want <capability>, so
-  that <benefit>.` sentence becomes the **first line of the story body**, above the one-line
-  description (in the JSON: the first line of the story's `description`). Every other story
+  that <benefit>.` sentence becomes the **first line of the story body**, labelled
+  `**User story:** As a …` and followed by a blank line before the one-line description (in the
+  JSON: the bare sentence is the first line of the story's `description`, a newline, then the
+  description — the visualizer adds the label). `User story:` is a fixed English label, like
+  `Acceptance Criteria`, untranslated under `## Output language`. Every other story
   rule (persona, behavior-only, INVEST, AC, Test Cases) still applies to that sentence. Default
   (absent) is `sentence`. The style is **chosen at groom time and recorded in the breakdown**
   (JSON `storyTitles`); revise, tasks and review follow the breakdown's recorded style — never
@@ -578,7 +581,7 @@ _groomie v<version> · <mode> breakdown_   <!-- version from .claude-plugin/plug
 
 ### S1 — As a <role>, I want <capability>, so that <benefit>.
 <!-- config `## Story titles` = short: `### S1 — <Short feature name>`, and the
-     `As a …, so that ….` sentence goes on the first body line, above the description -->
+     `**User story:** As a …, so that ….` on the first body line, a blank line, then the description -->
 
 <one-line description; link PRD / background docs if any>
 
@@ -915,7 +918,8 @@ against production during development.)
 - **Fields:** **summary** = the node title (a story's full `As a …` sentence, or its short feature
   name under `## Story titles` = `short`; trim to Jira's summary
   limit and carry the overflow into the description). **description** = the node body — a story's
-  description + Acceptance Criteria + Test Cases, a task's Implementation + Done when, a bug's
+  description + Acceptance Criteria + Test Cases (under `storyTitles: "short"` it opens with the
+  labelled `User story:` line and a blank line, as in the `.md`), a task's Implementation + Done when, a bug's
   repro/expected/actual. Description format (ADF vs wiki markup) is an MCP detail (*verify on demo
   Jira*).
 - **Epic description carries a dependency map.** After the epic's `Description` + `Business Value`
