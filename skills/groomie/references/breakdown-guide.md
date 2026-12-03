@@ -361,10 +361,12 @@ How each section maps onto the rules above:
   filed as `New Feature`). It changes **only** the issue type on push (see *Jira write-back* →
   *Mapping*); the breakdown itself — keys, headings, the `story` kind in the `.json` — stays
   unchanged. A kind not listed keeps its default; an entry for any other kind is ignored.
+  Groomie **asks the story type on the first push** and writes this section itself (SKILL.md
+  *Push to Jira* step 2) — nobody needs to set it by hand.
 - **Story titles** — `sentence` (default) or `short`. `short` makes a story's title a short
   feature name and moves the `As a …` sentence to the first body line (see *User stories* →
   the title rule). Since the title is the Jira summary, this is what push files too. Any other
-  value is ignored.
+  value is ignored. Groomie **asks this on the first groom** and writes it itself (SKILL.md step 2).
 
 Apply only what a section provides; leave everything else at its default. Partial or unfamiliar
 content is ignored, not an error.

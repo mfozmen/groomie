@@ -134,9 +134,9 @@ sources is available, say so and groom from the source text alone — that is a 
 **Also read the config, if any.** Load the **merged** effective config: the global
 `~/.groomie/config.md` with the per-project `groomie.config.md` (working directory, and — when the cwd
 is inside a git repo — the repo root) layered on top. Merge **by kind of setting** so nothing global
-is lost: **scalar** settings (Output language, Granularity, Documentation policy) take the per-project
+is lost: **scalar** settings (Output language, Granularity, Documentation policy, Story titles) take the per-project
 value if present, else global, else default; **list** settings (Repo → discipline, Disciplines,
-Personas) are
+Personas, Issue types) are
 the **union** of both, a per-project entry overriding a same-key global entry (see the guide's
 *Per-project config* merge rule). It is a team's optional, company-wide grooming
 conventions — an **output language**, a repo→discipline map, the disciplines they use, a personas
@@ -144,6 +144,16 @@ vocabulary for story roles, an out-of-repo documentation policy, and a granulari
 optional:** if a file is missing (or a section is), groom exactly as you do today. When you load
 anything, say one line naming what it set. Apply it in step 4 per the guide's *Per-project config
 (`groomie.config.md`)* section — never let it introduce a hard dependency or block the groom.
+
+**First-run question — story title style (asked once, never configured by hand).** If the merged
+config has **no `## Story titles`** and this run produces stories, ask the user **once**, before
+grooming: *should a story's title be the story sentence itself ("As a user, I want …, so that …")
+or a short feature name (e.g. "Passwordless login"), with the sentence moved into the description?*
+Record the answer as `## Story titles` = `sentence` / `short` in the **global** `~/.groomie/config.md`
+(create it if missing, preserve every other section — the *Configure by conversation* write rules),
+say one line that it was saved and that `/groomie:config` changes it, and never ask again. In a
+**non-interactive** session (the `groomie` agent, any subagent) don't ask and don't write: use
+`sentence` and note it in the closing block.
 
 ### 3. Research & verify the feature
 
@@ -655,6 +665,14 @@ the guide's *Jira write-back* section for the ledger + mapping contract. Run thi
    - **No Jira source** ⇒ ask for the target project key outright.
    Record the answer as `jira.project`. (Push is main-thread, interactive-only — there is no
    non-interactive branch here; a session that can't ask can't approve step 5 either.)
+   **First-run question — story issue type (asked once; runs even when `jira.project` was already
+   recorded and the rest of this step was skipped).** If the merged config has **no
+   `## Issue types`** section and the breakdown has stories, read the target project's issue
+   types via the MCP and ask **once**: *do you file stories as `Story`, or as another issue type?*
+   — offering the project's actual types (`Story` first when it exists). Record the answer in the
+   **global** `~/.groomie/config.md` as `## Issue types` → `- story → <type>` (same write rules as
+   *Configure by conversation*; `/groomie:config` changes it later) and never ask again. Other
+   kinds keep their defaults; a type that doesn't resolve still stops the push (below).
 3. **Classify every node against the ledger** (`jira.pushed`, empty/absent on a first push): a node
    **in** the ledger ⇒ **UPDATE** its Jira key; a node **absent** ⇒ **CREATE** — so a first push
    CREATEs the epic(s), never repurposes an existing issue. (**Legacy back-compat:** a ledger written while the removed

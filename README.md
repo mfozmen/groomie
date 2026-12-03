@@ -375,9 +375,12 @@ file:
 /groomie:config our personas are Marketer and Store Admin
 /groomie:config API specs go to Confluence as a separate task
 /groomie:config prefer fewer, larger tasks
-/groomie:config stories are New Feature issues in our Jira
-/groomie:config story titles shouldn't be "As a …" sentences
 ```
+
+Two things Groomie simply **asks you once** and remembers (in the global config), so you never set them
+by hand: on the first groom, whether story titles are the `As a …` sentence or a short feature name;
+on the first push, which Jira issue type you file stories as (`Story`, `New Feature`, …).
+`/groomie:config` changes either answer later.
 
 **Output language** pins the language of the groomed breakdown — **default English**. It's decoupled
 from the conversation: Groomie keeps talking to you in your own language and only writes the *output*
