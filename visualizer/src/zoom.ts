@@ -44,7 +44,13 @@ export interface Zoom {
   fit(): void
 }
 
+// One graph is shown at a time; attaching the next one detaches the previous window listeners.
+let detachPrevious: AbortController | null = null
+
 export function attachZoom(canvas: HTMLElement, svg: SVGSVGElement, bar: HTMLElement): Zoom {
+  detachPrevious?.abort()
+  const life = new AbortController()
+  detachPrevious = life
   const base = svgSize(svg)
   let scale = 1
 
@@ -86,6 +92,7 @@ export function attachZoom(canvas: HTMLElement, svg: SVGSVGElement, bar: HTMLEle
     (ev) => {
       if (!ev.ctrlKey && !ev.metaKey) return
       ev.preventDefault()
+      if (pinching) return // Safari may report the same pinch as gesture events too
       setScale(scale * wheelFactor(ev.deltaY), { x: ev.clientX, y: ev.clientY })
     },
     { passive: false },
@@ -94,9 +101,14 @@ export function attachZoom(canvas: HTMLElement, svg: SVGSVGElement, bar: HTMLEle
   // Safari reports a trackpad pinch as non-standard gesture events carrying a cumulative scale.
   type Gesture = Event & { scale: number; clientX: number; clientY: number }
   let gestureStart = 1
+  let pinching = false
   canvas.addEventListener('gesturestart', (ev) => {
     ev.preventDefault()
     gestureStart = scale
+    pinching = true
+  })
+  canvas.addEventListener('gestureend', () => {
+    pinching = false
   })
   canvas.addEventListener('gesturechange', (ev) => {
     const g = ev as Gesture
@@ -106,12 +118,24 @@ export function attachZoom(canvas: HTMLElement, svg: SVGSVGElement, bar: HTMLEle
 
   // Drag to pan. A press that moves past the threshold is a pan, and the click it ends with is
   // swallowed so it doesn't also open a node's details.
+  // A press on the canvas's own scrollbar belongs to the browser. Measured against the canvas box,
+  // not offsetX, which is relative to whatever node the press landed on.
+  const onScrollbar = (ev: MouseEvent) => {
+    const r = canvas.getBoundingClientRect()
+    return (
+      (canvas.clientWidth > 0 && ev.clientX - r.left - canvas.clientLeft >= canvas.clientWidth) ||
+      (canvas.clientHeight > 0 && ev.clientY - r.top - canvas.clientTop >= canvas.clientHeight)
+    )
+  }
   let drag: { x: number; y: number; moved: boolean } | null = null
   let swallowClick = false
   canvas.addEventListener('mousedown', (ev) => {
-    if (ev.button !== 0) return
+    swallowClick = false // a drag released outside the canvas never delivered its click here
+    if (ev.button !== 0 || onScrollbar(ev)) return
+    ev.preventDefault() // no text selection while dragging
     drag = { x: ev.clientX, y: ev.clientY, moved: false }
   })
+  const opts = { signal: life.signal }
   window.addEventListener('mousemove', (ev) => {
     if (!drag) return
     const dx = ev.clientX - drag.x
@@ -123,12 +147,12 @@ export function attachZoom(canvas: HTMLElement, svg: SVGSVGElement, bar: HTMLEle
     canvas.scrollTop -= dy
     drag.x = ev.clientX
     drag.y = ev.clientY
-  })
+  }, opts)
   window.addEventListener('mouseup', () => {
     if (drag?.moved) swallowClick = true
     drag = null
     canvas.classList.remove('panning')
-  })
+  }, opts)
   canvas.addEventListener(
     'click',
     (ev) => {

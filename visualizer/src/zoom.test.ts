@@ -131,6 +131,71 @@ describe('attachZoom', () => {
     expect(clicks).toBe(1)
   })
 
+  it('does not eat a later click when a drag ended outside the canvas', () => {
+    attachZoom(canvas, svg, bar)
+    let clicks = 0
+    canvas.addEventListener('click', () => clicks++)
+    const text = svg.querySelector('text')!
+    text.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0, clientX: 100, clientY: 100 }))
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 20, clientY: 20 }))
+    window.dispatchEvent(new MouseEvent('mouseup')) // released over the panel: no click reaches the canvas
+    text.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0, clientX: 10, clientY: 10 }))
+    window.dispatchEvent(new MouseEvent('mouseup'))
+    text.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    expect(clicks).toBe(1)
+  })
+
+  it('leaves a press on the canvas scrollbar to the browser', () => {
+    attachZoom(canvas, svg, bar)
+    Object.defineProperty(canvas, 'clientWidth', { value: 300 })
+    Object.defineProperty(canvas, 'clientHeight', { value: 200 })
+    canvas.getBoundingClientRect = () => ({ left: 0, top: 0 }) as DOMRect
+    canvas.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0, clientX: 305, clientY: 50 }))
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 305, clientY: 150 }))
+    expect(canvas.scrollTop).toBe(0)
+    window.dispatchEvent(new MouseEvent('mouseup'))
+    // the bottom scrollbar too, while a press inside the viewport still pans
+    canvas.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0, clientX: 50, clientY: 205 }))
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 150, clientY: 205 }))
+    expect(canvas.scrollLeft).toBe(0)
+    window.dispatchEvent(new MouseEvent('mouseup'))
+    canvas.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0, clientX: 150, clientY: 100 }))
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 100, clientY: 100 }))
+    expect(canvas.scrollLeft).toBe(50)
+  })
+
+  it('prevents text selection when a press starts on the graph', () => {
+    attachZoom(canvas, svg, bar)
+    const down = new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0, clientX: 1, clientY: 1 })
+    svg.querySelector('text')!.dispatchEvent(down)
+    expect(down.defaultPrevented).toBe(true)
+    window.dispatchEvent(new MouseEvent('mouseup'))
+  })
+
+  it('ignores ctrl+wheel while a Safari pinch gesture is in progress (no double zoom)', () => {
+    const z = attachZoom(canvas, svg, bar)
+    const gesture = (type: string, scale: number) =>
+      canvas.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), { scale, clientX: 150, clientY: 70 }))
+    gesture('gesturestart', 1)
+    gesture('gesturechange', 2)
+    canvas.dispatchEvent(new WheelEvent('wheel', { deltaY: -50, ctrlKey: true, cancelable: true }))
+    expect(z.scale()).toBeCloseTo(2)
+    gesture('gestureend', 2)
+    canvas.dispatchEvent(new WheelEvent('wheel', { deltaY: -50, ctrlKey: true, cancelable: true }))
+    expect(z.scale()).toBeGreaterThan(2)
+  })
+
+  it('detaches its window listeners when the next graph attaches', () => {
+    attachZoom(canvas, svg, bar)
+    document.body.innerHTML = `<div class="zoom-bar"></div><div class="canvas"><svg width="300pt" height="150pt"></svg></div>`
+    const canvas2 = document.querySelector<HTMLElement>('.canvas')!
+    Object.defineProperty(canvas2, 'scrollLeft', { value: 0, writable: true })
+    attachZoom(canvas2, document.querySelector('svg') as SVGSVGElement, document.querySelector<HTMLElement>('.zoom-bar')!)
+    canvas.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0, clientX: 100, clientY: 100 }))
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 0, clientY: 100 }))
+    expect(canvas.scrollLeft).toBe(0) // the old canvas no longer pans
+  })
+
   it('ignores non-primary buttons for panning', () => {
     attachZoom(canvas, svg, bar)
     canvas.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 2, clientX: 100, clientY: 100 }))
