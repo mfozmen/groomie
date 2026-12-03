@@ -52,6 +52,19 @@ describe('showGraph', () => {
     expect(root.querySelector('.panel-body')!.textContent).toContain('Click a node')
   })
 
+  it('labels the user story in the details panel of a short-title breakdown', async () => {
+    const g: GroomedGraph = {
+      issueKey: 'PROJ-1',
+      storyTitles: 'short',
+      nodes: [{ id: 'T1', kind: 'story', epicId: 'E1', title: 'Short name', description: 'As a user, I want x, so that y.\nMore.' }],
+      edges: [],
+    }
+    await showGraph(root, g, render, () => {})
+    root.querySelector('#T1 text')!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    expect(root.querySelector('.panel-body .user-story')!.textContent).toBe('As a user, I want x, so that y.')
+    expect(root.querySelector('.panel-body p')!.textContent).toBe('More.')
+  })
+
   it('adds the zoom toolbar over the canvas', async () => {
     await showGraph(root, graph, render, () => {})
     expect(root.querySelector('.stage .zoom-bar .zoom-label')!.textContent).toBe('100%')

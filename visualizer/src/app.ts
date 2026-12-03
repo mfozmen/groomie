@@ -54,7 +54,7 @@ export async function showGraph(
       // matches, so the null branch was unreachable — and Element#id is a string either way.
       node = byId.get(el.id)
     }
-    if (node) root.querySelector('.panel-body')!.innerHTML = detailsHtml(node)
+    if (node) root.querySelector('.panel-body')!.innerHTML = detailsHtml(node, graph.storyTitles)
   })
 }
 

@@ -77,9 +77,9 @@ body,
 
 /* ---- details panel ---- */
 .panel {
-  width: 340px;
+  width: 360px;
   border-left: 1px solid #e2e8f0;
-  padding: 16px;
+  padding: 18px 20px 24px;
   overflow-y: auto;
   background: #fff;
 }
@@ -87,7 +87,9 @@ body,
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
 }
 .panel button {
   border: 1px solid #cbd5e1;
@@ -97,31 +99,71 @@ body,
   cursor: pointer;
   font-size: 12px;
 }
+/* Node kind colours match the graph (dot.ts): a dot before the header ties the card to its node. */
 .panel h2 {
   font-size: 15px;
-  margin: 8px 0 4px;
+  margin: 6px 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
+.panel h2.kind::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+  background: var(--kind, #94a3b8);
+}
+.panel .kind-epic { --kind: #8b5cf6; }
+.panel .kind-story { --kind: #22c55e; }
+.panel .kind-task { --kind: #3b82f6; }
+.panel .kind-bug { --kind: #ef4444; }
 .panel h3 {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  margin: 4px 0 8px;
-  color: #334155;
+  line-height: 1.4;
+  margin: 2px 0 12px;
+  color: #1e293b;
 }
 .panel h4 {
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.06em;
   color: #64748b;
-  margin: 12px 0 4px;
+  margin: 18px 0 6px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
 }
 .panel p,
 .panel li {
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.55;
+  color: #334155;
+}
+.panel p {
+  margin: 0 0 8px;
 }
 .panel ul {
   margin: 4px 0;
   padding-left: 18px;
+}
+.panel li {
+  margin-bottom: 4px;
+}
+.panel li::marker {
+  color: #94a3b8;
+}
+.panel .user-story {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #14532d;
+  background: #f0fdf4;
+  border-left: 3px solid #22c55e;
+  border-radius: 6px;
 }
 .muted {
   color: #64748b;
