@@ -25,6 +25,7 @@ Atlassian MCP when a Jira source is given), research the feature as deeply as th
 allows, then **save the breakdown to `<ID>/<ID>-groomed.md`** (plus a machine-readable
 `<ID>-groomed.json` graph and a standalone interactive `<ID>-groomed.html`) — all under a
 per-breakdown folder named for the identity the skill fixes (the Jira key, or a slug of the primary
-source's title) — and print the markdown. Do not write anything back to Jira.
+source's title) — and print the markdown. After the self-review, an independent `groomie-reviewer`
+agent checks the content (the skill's step 7). Do not write anything back to Jira.
 
 If `$ARGUMENTS` is empty, ask the user to describe the need before doing anything else.

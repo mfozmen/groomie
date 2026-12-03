@@ -509,7 +509,15 @@ work — with no open questions unless you choose to defer one:
 ```
 
 The need and your answers are saved next to the breakdown (`<ID>/<ID>-need.md`) so `revise` and
-`tasks` keep using them. **Or start from a source** — if the first argument is a Jira key, a URL or
+`tasks` keep using them. **An independent reviewer checks every plan.** After Groomie writes a breakdown, a separate
+`groomie-reviewer` agent — which never sees Groomie's research notes — re-reads the sources and the
+code and looks for what is wrong: claims the code contradicts, missing or unfounded work, wrong
+dependencies or repos, untestable criteria, and stories written for the wrong **audience** (a
+monitoring epic's users are your on-call engineers, not your customers). Every finding needs
+evidence; Groomie checks each one, fixes the confirmed ones, and shows you what it fixed and what it
+rejected and why. Run it on an older breakdown with `/groomie:review <ID> --deep`.
+
+**Or start from a source** — if the first argument is a Jira key, a URL or
 a file, Groomie grooms it exactly as before:
 
 ```

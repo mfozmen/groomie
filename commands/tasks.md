@@ -26,6 +26,7 @@ From `$ARGUMENTS`, take the breakdown id — the Jira key, or the slug of a no-J
   `scripts/check-graph.mjs` **and** the prose checklist over the added tasks, then prints a short
   change summary and the updated markdown.
 
+After the new tasks are written, the skill's step 7 runs an independent review scoped to them.
 Read-only against Jira — research the code/ticket to derive the tasks; never write anything back to
 Jira.
 

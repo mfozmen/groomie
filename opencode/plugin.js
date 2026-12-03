@@ -6,15 +6,27 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, "..")
 const skillsDir = path.join(root, "skills")
 const commandsDir = path.join(here, "commands")
-const agentFile = path.join(root, "agents", "groomie.md")
+const agentsDir = path.join(root, "agents")
 
-const AGENT_NOTE = [
+const TOOLS_NOTE = [
+  "- Use the tools this session actually exposes; OpenCode's equivalents are",
+  "  `read`, `grep`, `glob`, `webfetch`, `websearch`, `task` and `bash` when available.",
+]
+
+const GROOMIE_NOTE = [
   "You are running inside OpenCode.",
   "",
   "- Load the groomie skill with the `skill` tool: `skill({ name: \"groomie\" })`.",
-  "- Use the tools this session actually exposes; OpenCode's equivalents for the skill's actions are",
-  "  `read`, `grep`, `glob`, `webfetch`, `websearch`, `task` and `bash` when available.",
+  ...TOOLS_NOTE,
   "- Run the skill in this thread; you are the dedicated `groomie` subagent.",
+].join("\n")
+
+const REVIEWER_NOTE = [
+  "You are running inside OpenCode.",
+  "",
+  `- The groomie skill's references live under \`${path.join(skillsDir, "groomie", "references")}\`; read them with \`read\`.`,
+  ...TOOLS_NOTE,
+  "- You are the dedicated `groomie-reviewer` subagent; never edit files.",
 ].join("\n")
 
 const COMMANDS = [
@@ -52,7 +64,7 @@ const COMMANDS = [
     name: "groomie:review",
     file: "review.md",
     description:
-      "Review an existing Groomie breakdown against the grooming contract — leak scan, shape, sections, diagram — and fix violations in one bounded pass. Usage: /groomie:review <ID>",
+      "Review an existing Groomie breakdown against the grooming contract — leak scan, shape, sections, diagram — and fix violations in one bounded pass; --deep adds an independent content review. Usage: /groomie:review <ID> [--deep]",
   },
   {
     name: "groomie:push",
@@ -68,8 +80,22 @@ const COMMANDS = [
   },
 ]
 
-const AGENT_DESCRIPTION =
-  "Groom ONE messy, single-feature idea — a Jira issue, Confluence page, URL, or file source set — into an epic / user-story / technical-task breakdown by running the groomie skill faithfully. Use this agent ONLY when the grooming must happen inside a subagent, e.g. an orchestration flow that fans work out to agents. In the normal case, prefer invoking the groomie skill DIRECTLY in the main thread (or via /groomie <source> …). Read-only against Jira."
+const AGENTS = [
+  {
+    name: "groomie",
+    file: "groomie.md",
+    note: GROOMIE_NOTE,
+    description:
+      "Groom ONE messy, single-feature idea — a Jira issue, Confluence page, URL, or file source set — into an epic / user-story / technical-task breakdown by running the groomie skill faithfully. Use this agent ONLY when the grooming must happen inside a subagent, e.g. an orchestration flow that fans work out to agents. In the normal case, prefer invoking the groomie skill DIRECTLY in the main thread (or via /groomie <source> …). Read-only against Jira.",
+  },
+  {
+    name: "groomie-reviewer",
+    file: "groomie-reviewer.md",
+    note: REVIEWER_NOTE,
+    description:
+      "Independently review ONE Groomie breakdown's content — are the stories and tasks right, needed, complete, and written for the right audience? Dispatched by the groomie skill after a groom or /groomie:tasks, and by /groomie:review --deep. Returns evidence-backed findings; never edits files or touches Jira.",
+  },
+]
 
 function read(file) {
   try {
@@ -97,6 +123,18 @@ function addCommand(config, entry) {
   }
 }
 
+function addAgent(config, entry) {
+  if (config.agent?.[entry.name]) return
+  const markdown = read(path.join(agentsDir, entry.file))
+  if (markdown === undefined) return
+  config.agent ??= {}
+  config.agent[entry.name] = {
+    description: entry.description,
+    mode: "subagent",
+    prompt: `${entry.note}\n\n${stripFrontmatter(markdown).trim()}`,
+  }
+}
+
 export const GroomiePlugin = async () => {
   return {
     config(config) {
@@ -109,17 +147,7 @@ export const GroomiePlugin = async () => {
       config.command ??= {}
       for (const entry of COMMANDS) addCommand(config, entry)
 
-      if (!config.agent?.groomie) {
-        const markdown = read(agentFile)
-        if (markdown !== undefined) {
-          config.agent ??= {}
-          config.agent.groomie = {
-            description: AGENT_DESCRIPTION,
-            mode: "subagent",
-            prompt: `${AGENT_NOTE}\n\n${stripFrontmatter(markdown).trim()}`,
-          }
-        }
-      }
+      for (const entry of AGENTS) addAgent(config, entry)
     },
   }
 }
