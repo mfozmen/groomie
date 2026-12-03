@@ -21,11 +21,25 @@ question — never leave it vague, and never invent it.
 
 ## Input
 
-The user gives you **one or more sources**, plus optional free text:
+Work starts from a **need** — what the user wants, described in plain text — or from an existing
+**source** to recover a feature from:
 
 ```
+/groomie <need> [<source> …]
 /groomie <source> [<source> …] [free text]
 ```
+
+**Routing — by the first argument only:**
+- an existing breakdown id (a folder `<ID>/` holding `<ID>-groomed.json`) ⇒ re-groom it from its
+  recorded primary source (a need breakdown re-reads its `<ID>-need.md`);
+- a source (below) ⇒ the **source flow**, exactly as described in the rest of this section —
+  `/groomie PROJ-123 also check the export job` stays a source groom, the trailing text is
+  research direction;
+- anything else ⇒ the free text is the **need** ⇒ the **need flow** (the primary source is the
+  need; step 1 writes its record). Sources given after the need — or Jira keys / URLs mentioned
+  inside it (`/groomie store managers need the export from PROJ-9`) — are supporting sources.
+
+If nothing is given, ask the user to describe the need.
 
 A source is a **Jira issue key** (e.g. `PROJ-123`), a **Jira or Confluence URL**, **any URL**
 (a PRD, a spec, a doc), or a **local file path**. The **first** source is the **primary** one —
@@ -37,7 +51,7 @@ Any source may be poorly written: vague, over-stuffed, mixing several concerns, 
 acceptance criteria. That mess is the whole reason Groomie exists — your job is to recover the
 real feature underneath it and structure it properly.
 
-If no source is given, ask for one. Only ever groom **one feature** per run.
+Only ever groom **one feature** per run.
 
 ## Modes
 
@@ -106,9 +120,13 @@ non-interactive split) live in the guide's *Sources* section; the flow:
   deadlock: skip them, record each as `unreachable` in `sources[]` (step 5), and carry them
   as one consolidated `## Open questions` entry.
 
+**Need flow:** there is no primary to fetch — derive a short title from the need, fix `<ID>` from
+it (next paragraph), and write `<ID>/<ID>-need.md` with the `## Need` text verbatim (guide →
+*Sources* → *The need record*) before going on; supporting sources are fetched as above.
+
 **Fix the breakdown's identity `<ID>` now** — it names the output folder and files and is what
 `revise`/`tasks`/`push`/`review` resolve by. **The primary source decides:** a Jira-issue
-primary ⇒ its **key**; anything else ⇒ a **slug of the primary source's title** per the guide's
+primary ⇒ its **key**; a need ⇒ the slug of its derived title; anything else ⇒ a **slug of the primary source's title** per the guide's
 *Sources* slug rule (a supporting Jira key never names the breakdown). **The primary ref, not
 the folder name, is what makes two grooms the same breakdown** (the guide's reuse rule): reuse
 the existing folder whose JSON's primary source ref matches — even if the source was retitled
@@ -156,6 +174,15 @@ say one line that it was saved and that `/groomie:config` changes it, and never 
 the style used in the breakdown JSON as `storyTitles` (guide → *JSON graph output*). In a
 **non-interactive** session (the `groomie` agent, any subagent) don't ask and don't write: use
 `sentence` and note it in the closing block.
+
+### 2b. Clarify the need (need flow, interactive only)
+
+Before researching, ask the user — **in one batch** — only what only they can answer: who it is
+for, the goal and why now, where the scope ends, constraints, priorities. Skip anything the need,
+the given sources, or a quick look at the code already answers; **never ask a technical fact** —
+research finds those. Record every answer under `## Clarifications` in `<ID>-need.md`; they are
+the need's claims from here on. Non-interactive (the `groomie` agent, any subagent): ask nothing
+and go on.
 
 ### 3. Research & verify the feature
 
@@ -227,6 +254,15 @@ guide's *Verifying the sources' claims* section; read it, then run this loop:
 exist? is the stated boundary true?) **against its non-code sources** — links, docs, comments —
 keeping the mode's no-code-read promise; an unresolved one is an open question, not a code dive.
 `--full` additionally verifies every technical claim a task would inherit, against the code.
+
+### 3b. Close the gaps (need flow, interactive only)
+
+After research, if it **contradicts** the need or its clarifications, or leaves a gap that would
+change a story, a task or the epic's scope, ask the user **once more, in one batch**, before
+grooming — and record the answers under `## Clarifications`. A need groom's plan carries **no open
+questions** except the ones the user explicitly defers ("decide later"); those go to
+`## Open questions` and to the need file's `## Deferred`. Non-interactive: no question — the gaps
+become `## Open questions` exactly as in a source groom.
 
 ### 4. Groom
 
@@ -468,7 +504,8 @@ breakdowns produced earlier. Never skip this step, and never present unreviewed 
 
 Groom is one-shot: a plain `/groomie <ID>` grooms fresh and **overwrites** the three files. (`<ID>`
 throughout these flows is the breakdown identity step 1 fixed — the Jira key, or the slug for a
-no-Jira groom; the closing block names it.) When the
+no-Jira groom; the closing block names it. A need breakdown's `<ID>-need.md` is its primary
+source in every flow below — reload it, never re-run *Clarify the need*.) When the
 user instead wants to **change what a previous run produced** — "split T3 into two", "remove S2",
 "add a `[Frontend]` task for the empty-state", "the epic's business value is wrong, it's X" — invoked
 as `/groomie:revise <ID> <change>` or just phrased as an edit to an existing breakdown, do a
