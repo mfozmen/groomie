@@ -275,7 +275,7 @@ Config lives in **two places, merged so settings accumulate:**
   silently lost:
   - **Scalar settings** (Output language, Granularity, Documentation policy) — the per-project value
     wins when present; otherwise the global value; otherwise the default.
-  - **List settings** (Repo → discipline, Disciplines, Personas) — the **union** of the global and
+  - **List settings** (Repo → discipline, Disciplines, Personas, Issue types) — the **union** of the global and
     per-project entries; a per-project entry overrides a global entry on the **same key** (e.g. the same repo).
     A per-project `## Repo → discipline` therefore *adds to / overrides* the global map, it does not
     erase it.
@@ -314,6 +314,9 @@ The file is plain markdown; Groomie reads these sections by heading (all optiona
 
 ## Granularity
 - Prefer fewer, larger tasks; consolidate same-repo/same-discipline work.
+
+## Issue types
+- story → New Feature
 ```
 
 How each section maps onto the rules above:
@@ -344,6 +347,11 @@ How each section maps onto the rules above:
   inside their task.
 - **Granularity** — biases the task-consolidation judgment (Technical tasks) toward the stated
   preference (e.g. consolidate more aggressively, or split finer).
+- **Issue types** — the Jira issue type `/groomie:push` uses per node kind, keyed by kind
+  (`epic`, `story`, `task`, `bug`), for instances that rename the standard types (e.g. stories
+  filed as `New Feature`). It changes **only** the issue type on push (see *Jira write-back* →
+  *Mapping*); the breakdown itself — keys, headings, the `story` kind in the `.json` — stays
+  unchanged. A kind not listed keeps its default; an entry for any other kind is ignored.
 
 Apply only what a section provides; leave everything else at its default. Partial or unfamiliar
 content is ignored, not an error.
@@ -840,7 +848,8 @@ new writes always use the object form.)
 **Mapping.** (Names marked *verify on demo Jira* are assumptions to confirm on a real instance — never
 against production during development.)
 
-- **Kind → issue type:** `epic`→Epic, `story`→Story, `task`→Task, `bug`→Bug. A story/task/bug is a
+- **Kind → issue type:** the merged config's `## Issue types` entry for the kind, else the default
+  `epic`→Epic, `story`→Story, `task`→Task, `bug`→Bug. A story/task/bug is a
   **child of its epic** via the epic-link / parent field (*verify on demo Jira*). A bug is created as
   an epic child only — Groomie never links a bug to a story (that's a QA decision made in Jira later).
 - **Edge → link:** `blocks`→Jira **"Blocks"** (*verify on demo Jira*). Skip a link that already exists

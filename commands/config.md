@@ -1,5 +1,5 @@
 ---
-description: "Customize Groomie by conversation — set the output language, repo→discipline map, disciplines, personas, docs policy, or granularity without hand-editing a file. Usage: /groomie:config <what you want>"
+description: "Customize Groomie by conversation — set the output language, repo→discipline map, disciplines, personas, docs policy, granularity, or Jira issue types without hand-editing a file. Usage: /groomie:config <what you want>"
 ---
 
 Configure Groomie by conversation. Arguments: `$ARGUMENTS`
@@ -10,7 +10,7 @@ subagent (it would drop the skill's rules).
 
 From `$ARGUMENTS`, take the natural-language customization — **no Jira key is needed** (e.g.
 `/groomie:config outputs in Turkish`, `the panel repo is Frontend`, `API specs go to Confluence as a
-separate task`, `prefer fewer, larger tasks`).
+separate task`, `prefer fewer, larger tasks`, `stories are New Feature issues in our Jira`).
 
 The skill's *Configure by conversation* section owns the exact behaviour — which file each setting
 lands in (global vs per-project), how the two merge, writing where the change actually takes effect,

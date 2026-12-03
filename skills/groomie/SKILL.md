@@ -590,12 +590,13 @@ local config files, never Jira. Run this:
    the change on top of what's already there — never clobber sections the user didn't mention.
 2. **Interpret the request** into one or more settings from the documented schema: **output language**,
    **repo → discipline** entry, **disciplines** vocabulary, **personas** vocabulary,
-   **documentation policy**, **granularity**.
+   **documentation policy**, **granularity**, **issue types** (kind → Jira issue type, e.g. "we use
+   New Feature instead of Story" ⇒ `story → New Feature`).
    If it maps to none of these, or is ambiguous, ask **one** clarifying question — never write a
    guessed or empty config.
 3. **Choose the file so the change actually takes effect (never a silent no-op).** Start from the
    **default scope by nature**: **global** (`~/.groomie/config.md`) for output language, granularity,
-   documentation policy (cross-project preferences); **per-project** (`groomie.config.md` in cwd / git
+   documentation policy, issue types (cross-project preferences / Jira-instance conventions); **per-project** (`groomie.config.md` in cwd / git
    root) for the repo → discipline map, disciplines vocabulary, and personas vocabulary (specific
    to this repo set / product). The user
    may **override** in words: "just for this project" ⇒ per-project; "for all projects" / "everywhere"
@@ -610,7 +611,7 @@ local config files, never Jira. Run this:
 4. **Write the target file for the user.** Create `~/.groomie/` and the file if missing; **preserve
    every other section** already in that file, and emit valid config markdown in the schema the guide
    documents (a `# Groomie config` H1 + the relevant `##` sections). For a **scalar** setting, set that
-   section's single value; for a **list** setting (repo → discipline, disciplines, personas), **add or update the
+   section's single value; for a **list** setting (repo → discipline, disciplines, personas, issue types), **add or update the
    one entry inside the existing section** — never rewrite the whole list, so other entries survive.
    Keep example/other values intact.
 5. **Confirm in one line** what was set and the **file it actually took effect in** (plus any shadow
@@ -673,6 +674,9 @@ the guide's *Jira write-back* section for the ledger + mapping contract. Run thi
      [deleted] T9 → PROJ-462  (removed from the breakdown)   ⚠ destructive
      LINKS     T1 blocks S1 · E1 relates to PROJ-123 (source — never modified)
    ```
+   The parenthesised type is the **resolved** Jira issue type (the guide's *Kind → issue type*
+   mapping, after the merged config's `## Issue types`), so a configured `story → New Feature`
+   renders `S4 (New Feature)` before approval.
    Every **UPDATE** compares the node's current title against the summary the ledger recorded at
    the last push (the guide's ledger rule): a match renders as `unchanged title`; a mismatch is
    marked **⚠ drift** with the old → new titles, so an overwrite coming from a re-groom (not just

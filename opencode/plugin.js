@@ -64,7 +64,7 @@ const COMMANDS = [
     name: "groomie:config",
     file: "config.md",
     description:
-      "Customize Groomie by conversation — set the output language, repo→discipline map, disciplines, personas, docs policy, or granularity without hand-editing a file. Usage: /groomie:config <what you want>",
+      "Customize Groomie by conversation — set the output language, repo→discipline map, disciplines, personas, docs policy, granularity, or Jira issue types without hand-editing a file. Usage: /groomie:config <what you want>",
   },
 ]
 
