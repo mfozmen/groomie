@@ -1,6 +1,7 @@
 import { Graphviz } from '@hpcc-js/wasm-graphviz'
 import { buildDot, esc } from './dot'
 import { detailsHtml } from './details'
+import { attachZoom } from './zoom'
 import type { GroomedGraph, GroomNode } from './types'
 
 // A single-file HTML export injects the graph here before the bundle runs.
@@ -28,7 +29,7 @@ export async function showGraph(
   onLoadNew: () => void,
 ): Promise<void> {
   root.innerHTML = `<div class="app">
-    <main class="canvas"></main>
+    <div class="stage"><div class="zoom-bar" role="toolbar" aria-label="Zoom"></div><main class="canvas"></main></div>
     <aside class="panel">
       <div class="panel-head"><strong>${esc(graph.issueKey ?? 'Groomie')}</strong><button type="button" class="load-new">Load another</button></div>
       <div class="panel-body"><p class="muted">Click a node to see its details.</p></div>
@@ -38,6 +39,8 @@ export async function showGraph(
 
   const canvas = root.querySelector<HTMLElement>('.canvas')!
   canvas.innerHTML = await render(buildDot(graph))
+  const svg = canvas.querySelector('svg')
+  if (svg) attachZoom(canvas, svg, root.querySelector<HTMLElement>('.zoom-bar')!)
 
   const byId = new Map(graph.nodes.map((n) => [n.id, n]))
   canvas.addEventListener('click', (ev) => {
