@@ -916,10 +916,11 @@ against production during development.)
 - **Edge → link:** `blocks`→Jira **"Blocks"** (*verify on demo Jira*). Skip a link that already exists
   between the two keys.
 - **Fields:** **summary** = the node title (a story's full `As a …` sentence, or its short feature
-  name under `## Story titles` = `short`; trim to Jira's summary
+  name under `storyTitles: "short"`; trim to Jira's summary
   limit and carry the overflow into the description). **description** = the node body — a story's
-  description + Acceptance Criteria + Test Cases (under `storyTitles: "short"` the description is
-  followed by the `User Story` section, as in the `.md`), a task's Implementation + Done when, a bug's
+  description + Acceptance Criteria + Test Cases (under `storyTitles: "short"` the JSON
+  description's first line becomes the `User Story` section after the rest of the description, as
+  in the `.md`), a task's Implementation + Done when, a bug's
   repro/expected/actual. Description format (ADF vs wiki markup) is an MCP detail (*verify on demo
   Jira*).
 - **Epic description carries a dependency map.** After the epic's `Description` + `Business Value`
