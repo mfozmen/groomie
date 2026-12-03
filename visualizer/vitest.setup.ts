@@ -13,7 +13,8 @@ if (typeof Blob !== 'undefined' && typeof Blob.prototype.text !== 'function') {
 // jsdom has no Canvas 2D; @hpcc-js/wasm-graphviz >=1.32 measures label text with one. Width is
 // approximated from the character count — good enough for layout in tests, not pixel-exact.
 if (typeof HTMLCanvasElement !== 'undefined') {
-  HTMLCanvasElement.prototype.getContext = function () {
+  HTMLCanvasElement.prototype.getContext = function (type: string) {
+    if (type !== '2d') return null
     let font = '10px sans-serif'
     return {
       get font() { return font },
