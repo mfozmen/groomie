@@ -6,7 +6,7 @@ general-purpose subagent (it would drop the skill's rules).
 
 From `$ARGUMENTS`, take the natural-language customization — **no Jira key is needed** (e.g.
 `/groomie:config outputs in Turkish`, `the panel repo is Frontend`, `API specs go to Confluence as a
-separate task`, `prefer fewer, larger tasks`).
+separate task`, `prefer fewer, larger tasks`, `stories are New Feature issues in our Jira`, `story titles shouldn't be As a … sentences`).
 
 The skill's *Configure by conversation* section owns the exact behaviour — which file each setting
 lands in (global vs per-project), how the two merge, writing where the change actually takes effect,

@@ -41,7 +41,7 @@ Do exactly this:
    groomed under the **verified** reading, with that contradiction as the **first**
    `## Open questions` entry, marked as premise-level. Step 2 also reads the optional **merged**
    config (global `~/.groomie/config.md` + per-project `groomie.config.md`) per the skill's own lookup
-   rule — honor it (output language, repo→discipline map, disciplines, docs policy, granularity)
+   rule — honor it (output language, repo→discipline map, disciplines, docs policy, granularity, story titles)
    exactly as the skill defines; absent ⇒ default behavior (output English).
 3. Emit exactly the outputs the skill's step 5 defines — under a per-breakdown `<ID>/` folder
    (`<ID>` = the Jira key, or the skill's title slug for a no-Jira groom),

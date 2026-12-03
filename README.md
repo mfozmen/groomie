@@ -377,17 +377,22 @@ file:
 /groomie:config prefer fewer, larger tasks
 ```
 
+Two things Groomie simply **asks you once** and remembers (in the global config), so you never set them
+by hand: on the first groom, whether story titles are the `As a …` sentence or a short feature name;
+on the first push, which Jira issue type you file stories as (`Story`, `New Feature`, …).
+`/groomie:config` changes either answer later.
+
 **Output language** pins the language of the groomed breakdown — **default English**. It's decoupled
 from the conversation: Groomie keeps talking to you in your own language and only writes the *output*
 in the configured one (the structure — keys, `[Discipline]`, blockers, headings — stays fixed).
 
 Config lives in two places: a **global** `~/.groomie/config.md` (applies to every project — a natural
 home for output language) and a per-project **`groomie.config.md`** at your repo root, layered on top.
-Per-project wins for single-value settings (output language, granularity, docs policy), and for the
-list settings (repo→discipline, disciplines, personas) it overrides only the matching entry — so a
+Per-project wins for single-value settings (output language, granularity, docs policy, story titles), and for the
+list settings (repo→discipline, disciplines, personas, issue types) it overrides only the matching entry — so a
 per-project section never erases the rest of your global map. Everything is optional — set nothing and Groomie
 behaves exactly as it does by default. The full set of settings (output language, repo→discipline map, disciplines, personas, documentation
-policy, granularity) is what `/groomie:config` writes for you; the format is documented in
+policy, granularity, Jira issue types, story title style) is what `/groomie:config` writes for you; the format is documented in
 [`docs/groomie.config.example.md`](docs/groomie.config.example.md) if you ever want to hand-edit:
 
 ```markdown
@@ -417,11 +422,17 @@ policy, granularity) is what `/groomie:config` writes for you; the format is doc
 
 ## Granularity
 - Prefer fewer, larger tasks; consolidate same-repo/same-discipline work.
+
+## Issue types
+- story → New Feature
+
+## Story titles
+- short
 ```
 
 With this, a task whose work lands in a mapped repo gets the right `[Discipline]` from the map instead
 of a guess, story roles come from **your** persona vocabulary, your docs/granularity conventions are
-honored, and output is written in your language. A repo you don't list still gets an inferred
+honored, `/groomie:push` files stories under your Jira's issue type, and output is written in your language. A repo you don't list still gets an inferred
 discipline — nothing breaks. Without a `## Personas` section, story roles are a name your tickets or already-filed stories
 actually use (Groomie checks the project's backlog opportunistically, when its research tools
 allow), or plain "user" — Groomie never guesses a job title.

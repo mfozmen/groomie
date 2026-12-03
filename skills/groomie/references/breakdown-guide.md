@@ -107,6 +107,15 @@ blocker). Bugs are QA-tested whether they are technical or not.
   heading. The title alone must convey the work — keep it within Jira's 255-char summary
   limit and readable; tighten the wording rather than let it sprawl. If it won't fit or reads
   as two things at once, the story is too big — split it.
+  **Config `## Story titles` = `short`:** the title is instead a **short feature name** — a
+  noun phrase naming the capability (e.g. `Passwordless login`), no `As a …`, no trailing
+  period, written in the output language — and the full `As a <role>, I want <capability>, so
+  that <benefit>.` sentence becomes the **first line of the story body**, above the one-line
+  description (in the JSON: the first line of the story's `description`). Every other story
+  rule (persona, behavior-only, INVEST, AC, Test Cases) still applies to that sentence. Default
+  (absent) is `sentence`. The style is **chosen at groom time and recorded in the breakdown**
+  (JSON `storyTitles`); revise, tasks and review follow the breakdown's recorded style — never
+  the live config — so one breakdown never mixes styles.
 - **Behavior and needs ONLY — never prescribe the solution.** A story says what the user
   needs and how the system should behave from their point of view. It must NOT direct
   engineering or design *how* to build it — no API/tech choices, no UI component names, no
@@ -273,9 +282,9 @@ Config lives in **two places, merged so settings accumulate:**
 - **Per-project** — `groomie.config.md` in the working directory (or the cwd's git repo root),
   layered on top of the global file. The merge is **by kind of setting**, so nothing global is
   silently lost:
-  - **Scalar settings** (Output language, Granularity, Documentation policy) — the per-project value
+  - **Scalar settings** (Output language, Granularity, Documentation policy, Story titles) — the per-project value
     wins when present; otherwise the global value; otherwise the default.
-  - **List settings** (Repo → discipline, Disciplines, Personas) — the **union** of the global and
+  - **List settings** (Repo → discipline, Disciplines, Personas, Issue types) — the **union** of the global and
     per-project entries; a per-project entry overrides a global entry on the **same key** (e.g. the same repo).
     A per-project `## Repo → discipline` therefore *adds to / overrides* the global map, it does not
     erase it.
@@ -314,6 +323,12 @@ The file is plain markdown; Groomie reads these sections by heading (all optiona
 
 ## Granularity
 - Prefer fewer, larger tasks; consolidate same-repo/same-discipline work.
+
+## Issue types
+- story → New Feature
+
+## Story titles
+- short
 ```
 
 How each section maps onto the rules above:
@@ -344,6 +359,18 @@ How each section maps onto the rules above:
   inside their task.
 - **Granularity** — biases the task-consolidation judgment (Technical tasks) toward the stated
   preference (e.g. consolidate more aggressively, or split finer).
+- **Issue types** — the Jira issue type `/groomie:push` uses per node kind, keyed by kind
+  (`epic`, `story`, `task`, `bug`), for instances that rename the standard types (e.g. stories
+  filed as `New Feature`). It changes **only** the issue type on push (see *Jira write-back* →
+  *Mapping*); the breakdown itself — keys, headings, the `story` kind in the `.json` — stays
+  unchanged. A kind not listed keeps its default; an entry for any other kind is ignored.
+  Groomie **asks the story type on the first push** and writes this section itself (SKILL.md
+  *Push to Jira* step 2) — nobody needs to set it by hand. Changing it later affects only newly
+  created issues: an UPDATE never changes an already-pushed issue's type.
+- **Story titles** — `sentence` (default) or `short`. `short` makes a story's title a short
+  feature name and moves the `As a …` sentence to the first body line (see *User stories* →
+  the title rule). Since the title is the Jira summary, this is what push files too. Any other
+  value is ignored. Groomie **asks this on the first groom** and writes it itself (SKILL.md step 2).
 
 Apply only what a section provides; leave everything else at its default. Partial or unfamiliar
 content is ignored, not an error.
@@ -520,6 +547,8 @@ _groomie v<version> · <mode> breakdown_   <!-- version from .claude-plugin/plug
 ## Stories   <!-- omit this whole section when there's no user-facing behavior change -->
 
 ### S1 — As a <role>, I want <capability>, so that <benefit>.
+<!-- config `## Story titles` = short: `### S1 — <Short feature name>`, and the
+     `As a …, so that ….` sentence goes on the first body line, above the description -->
 
 <one-line description; link PRD / background docs if any>
 
@@ -670,7 +699,8 @@ that renders the breakdown as a graph. Emit it only when there is at least one n
   the epic subgraph gets a purple tint via a `style epic1 …` line.
 - **Labels carry the node's full title (like the HTML visualizer), not a short gist.** Build each
   label **in this order — the order matters**:
-  1. **Take** the node's own title: a story's whole `As a …, I want …, so that ….` sentence, a task's
+  1. **Take** the node's own title: a story's title (the whole `As a …, I want …, so that ….`
+     sentence, or its short feature name under `storyTitles: "short"`), a task's
      imperative title, an epic's name.
   2. **Sanitize** it — *before* inserting any markup — by removing the characters that break a quoted
      `["…"]` label: `"`, `#`, `<`, `>`, `|`, and backticks; replace `&` with `and`; collapse runs of
@@ -750,6 +780,11 @@ heading is unchanged); every non-epic node carries `epicId`. Edges are deduped.
 ```
 
 Rules:
+- **`storyTitles`** (top-level, optional) records the story title style the breakdown was groomed
+  with: `"short"` when the config's `## Story titles` was `short` at groom time; omitted (⇒
+  `sentence`) otherwise. Revise, tasks and review read it, not the config. Under `"short"` a story
+  node looks like `"title": "Passwordless login"`, `"description": "As a user, I want …, so that
+  ….\nLets users sign in without a password."`.
 - **`issueKey` holds the breakdown identity `<ID>`** — the Jira key, or the slug for a no-Jira
   groom (see *Sources*). The field name is kept for compatibility: the visualizer shows it as the
   panel title and older tooling reads it.
@@ -840,12 +875,14 @@ new writes always use the object form.)
 **Mapping.** (Names marked *verify on demo Jira* are assumptions to confirm on a real instance — never
 against production during development.)
 
-- **Kind → issue type:** `epic`→Epic, `story`→Story, `task`→Task, `bug`→Bug. A story/task/bug is a
+- **Kind → issue type:** the merged config's `## Issue types` entry for the kind, else the default
+  `epic`→Epic, `story`→Story, `task`→Task, `bug`→Bug. A story/task/bug is a
   **child of its epic** via the epic-link / parent field (*verify on demo Jira*). A bug is created as
   an epic child only — Groomie never links a bug to a story (that's a QA decision made in Jira later).
 - **Edge → link:** `blocks`→Jira **"Blocks"** (*verify on demo Jira*). Skip a link that already exists
   between the two keys.
-- **Fields:** **summary** = the node title (a story's full `As a …` sentence; trim to Jira's summary
+- **Fields:** **summary** = the node title (a story's full `As a …` sentence, or its short feature
+  name under `## Story titles` = `short`; trim to Jira's summary
   limit and carry the overflow into the description). **description** = the node body — a story's
   description + Acceptance Criteria + Test Cases, a task's Implementation + Done when, a bug's
   repro/expected/actual. Description format (ADF vs wiki markup) is an MCP detail (*verify on demo

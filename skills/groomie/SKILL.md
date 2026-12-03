@@ -134,16 +134,28 @@ sources is available, say so and groom from the source text alone — that is a 
 **Also read the config, if any.** Load the **merged** effective config: the global
 `~/.groomie/config.md` with the per-project `groomie.config.md` (working directory, and — when the cwd
 is inside a git repo — the repo root) layered on top. Merge **by kind of setting** so nothing global
-is lost: **scalar** settings (Output language, Granularity, Documentation policy) take the per-project
+is lost: **scalar** settings (Output language, Granularity, Documentation policy, Story titles) take the per-project
 value if present, else global, else default; **list** settings (Repo → discipline, Disciplines,
-Personas) are
+Personas, Issue types) are
 the **union** of both, a per-project entry overriding a same-key global entry (see the guide's
 *Per-project config* merge rule). It is a team's optional, company-wide grooming
 conventions — an **output language**, a repo→discipline map, the disciplines they use, a personas
 vocabulary for story roles, an out-of-repo documentation policy, and a granularity preference. **Both files and every section are independently
-optional:** if a file is missing (or a section is), groom exactly as you do today. When you load
+optional:** if a file is missing (or a section is), groom exactly as you do today (the one
+exception: the story-title question below). When you load
 anything, say one line naming what it set. Apply it in step 4 per the guide's *Per-project config
 (`groomie.config.md`)* section — never let it introduce a hard dependency or block the groom.
+
+**First-run question — story title style (asked once, never configured by hand).** If the merged
+config has **no `## Story titles`** and this is a fresh groom (not revise / tasks / review — those
+follow the breakdown's recorded `storyTitles`), ask the user **once**, before grooming: *should a story's title be the story sentence itself ("As a user, I want …, so that …")
+or a short feature name (e.g. "Passwordless login"), with the sentence moved into the description?*
+Record the answer as `## Story titles` = `sentence` / `short` in the **global** `~/.groomie/config.md`
+(create it if missing, preserve every other section — the *Configure by conversation* write rules),
+say one line that it was saved and that `/groomie:config` changes it, and never ask again. Record
+the style used in the breakdown JSON as `storyTitles` (guide → *JSON graph output*). In a
+**non-interactive** session (the `groomie` agent, any subagent) don't ask and don't write: use
+`sentence` and note it in the closing block.
 
 ### 3. Research & verify the feature
 
@@ -233,7 +245,9 @@ Core rules (full detail in the guide):
 - **User stories** are **non-technical**, user-visible slices describing **behavior and
   needs only** — never solutions (no API/UI/design prescriptions). Keyed `S1`, `S2`, …
   (Jira-style). Title is the full `As a <role>, I want <capability>, so that <benefit>.`
-  sentence — **comma before *so that*, period at the end** — and the `<role>` must be a
+  sentence — **comma before *so that*, period at the end** (style `short` — config `## Story titles` on a fresh
+  groom, the breakdown's recorded `storyTitles` on revise/tasks: a short feature name is the title and this sentence is the first body line instead — the
+  guide's title rule) — and the `<role>` must be a
   **real user of our product** (never the end recipient / consumer of an outbound artifact;
   reframe that from our user's view). **Never invent the role name**: take it from the
   config's `## Personas` when defined, else a name the source actually uses (the ticket, its
@@ -590,12 +604,15 @@ local config files, never Jira. Run this:
    the change on top of what's already there — never clobber sections the user didn't mention.
 2. **Interpret the request** into one or more settings from the documented schema: **output language**,
    **repo → discipline** entry, **disciplines** vocabulary, **personas** vocabulary,
-   **documentation policy**, **granularity**.
+   **documentation policy**, **granularity**, **issue types** (kind → Jira issue type, e.g. "we use
+   New Feature instead of Story" ⇒ `story → New Feature`), **story titles** (`sentence` / `short`,
+   e.g. "story titles shouldn't be As a … sentences" ⇒ `short`).
    If it maps to none of these, or is ambiguous, ask **one** clarifying question — never write a
    guessed or empty config.
 3. **Choose the file so the change actually takes effect (never a silent no-op).** Start from the
    **default scope by nature**: **global** (`~/.groomie/config.md`) for output language, granularity,
-   documentation policy (cross-project preferences); **per-project** (`groomie.config.md` in cwd / git
+   documentation policy, issue types, story titles (cross-project preferences / Jira-instance
+   conventions); **per-project** (`groomie.config.md` in cwd / git
    root) for the repo → discipline map, disciplines vocabulary, and personas vocabulary (specific
    to this repo set / product). The user
    may **override** in words: "just for this project" ⇒ per-project; "for all projects" / "everywhere"
@@ -610,7 +627,7 @@ local config files, never Jira. Run this:
 4. **Write the target file for the user.** Create `~/.groomie/` and the file if missing; **preserve
    every other section** already in that file, and emit valid config markdown in the schema the guide
    documents (a `# Groomie config` H1 + the relevant `##` sections). For a **scalar** setting, set that
-   section's single value; for a **list** setting (repo → discipline, disciplines, personas), **add or update the
+   section's single value; for a **list** setting (repo → discipline, disciplines, personas, issue types), **add or update the
    one entry inside the existing section** — never rewrite the whole list, so other entries survive.
    Keep example/other values intact.
 5. **Confirm in one line** what was set and the **file it actually took effect in** (plus any shadow
@@ -639,7 +656,7 @@ the guide's *Jira write-back* section for the ledger + mapping contract. Run thi
    Atlassian MCP is available** in this session, **stop now** — before any question or preview —
    and tell the user to connect it (a breakdown groomed from URLs/files never needed the MCP,
    but the push always does). Then: **if `jira.project` is
-   already recorded** (a prior push), reuse it — never re-ask — and skip to step 3. Otherwise:
+   already recorded** (a prior push), reuse it — never re-ask — and skip to the **story issue type** check at the end of this step. Otherwise:
    - The breakdown **has a Jira source** — the primary one when it is a Jira issue, else the
      **first** `kind:"jira"` entry with `status: "used"` in `sources[]` — never an
      unreachable/skipped one (the same pick the per-epic "relates to" link
@@ -650,6 +667,15 @@ the guide's *Jira write-back* section for the ledger + mapping contract. Run thi
    - **No Jira source** ⇒ ask for the target project key outright.
    Record the answer as `jira.project`. (Push is main-thread, interactive-only — there is no
    non-interactive branch here; a session that can't ask can't approve step 5 either.)
+   **Story issue type (always run, also when `jira.project` was already recorded).** If the
+   merged config has **no `story` entry** under `## Issue types` and the breakdown has stories, read the target project's issue
+   types via the MCP and ask **once**: *do you file stories as `Story`, or as another issue type?*
+   — offering the project's actual types (`Story` first when it exists). Record the answer in the
+   **global** `~/.groomie/config.md` as `## Issue types` → `- story → <type>` (same write rules as
+   *Configure by conversation*; `/groomie:config` changes it later) and never ask again. Other
+   kinds keep their defaults. If a `story` entry **is** configured but that type doesn't exist in
+   the target project, ask the same question for this push instead of stopping, and offer to save
+   the new answer; any other unresolved type still stops the push (below).
 3. **Classify every node against the ledger** (`jira.pushed`, empty/absent on a first push): a node
    **in** the ledger ⇒ **UPDATE** its Jira key; a node **absent** ⇒ **CREATE** — so a first push
    CREATEs the epic(s), never repurposes an existing issue. (**Legacy back-compat:** a ledger written while the removed
@@ -673,6 +699,9 @@ the guide's *Jira write-back* section for the ledger + mapping contract. Run thi
      [deleted] T9 → PROJ-462  (removed from the breakdown)   ⚠ destructive
      LINKS     T1 blocks S1 · E1 relates to PROJ-123 (source — never modified)
    ```
+   The parenthesised type is the **resolved** Jira issue type (the guide's *Kind → issue type*
+   mapping, after the merged config's `## Issue types`), so a configured `story → New Feature`
+   renders `S4 (New Feature)` before approval.
    Every **UPDATE** compares the node's current title against the summary the ledger recorded at
    the last push (the guide's ledger rule): a match renders as `unchanged title`; a mismatch is
    marked **⚠ drift** with the old → new titles, so an overwrite coming from a re-groom (not just
