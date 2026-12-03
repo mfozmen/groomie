@@ -22,19 +22,19 @@ const COMMANDS = [
     name: "groomie",
     file: "groomie.md",
     description:
-      "Groom a messy single-feature idea — a Jira issue, Confluence page, URL, or file — into an epic / user-story / technical-task breakdown as markdown. Usage: /groomie <source> [<source> …] (full) · /groomie:stories <source> …",
+      "Plan the work for a need you describe — or groom a Jira issue, Confluence page, URL, or file — into an epic / user-story / technical-task breakdown as markdown. Usage: /groomie <need | source> [<source> …] (full) · /groomie:stories <need | source> …",
   },
   {
     name: "groomie:full",
     file: "full.md",
     description:
-      "Groom a feature idea — a Jira issue, Confluence page, URL, or file — into a FULL epic / user-story / technical-task breakdown. Usage: /groomie:full <source> [<source> …]",
+      "Plan a need you describe — or groom a Jira issue, Confluence page, URL, or file — into a FULL epic / user-story / technical-task breakdown. Usage: /groomie:full <need | source> [<source> …]",
   },
   {
     name: "groomie:stories",
     file: "stories.md",
     description:
-      "Groom a feature idea — a Jira issue, Confluence page, URL, or file — into an epic + user stories only (no technical tasks). Usage: /groomie:stories <source> [<source> …]",
+      "Plan a need you describe — or groom a Jira issue, Confluence page, URL, or file — into an epic + user stories only (no technical tasks). Usage: /groomie:stories <need | source> [<source> …]",
   },
   {
     name: "groomie:tasks",

@@ -1,7 +1,7 @@
 ---
 name: groomie
 description: >-
-  Groom ONE messy, single-feature idea — a Jira issue, Confluence page, URL, or file source set —
+  Groom ONE single-feature need or messy idea — a described need, or a Jira issue, Confluence page, URL, or file source set —
   into an epic / user-story / technical-task breakdown by running the groomie skill faithfully. Use this agent ONLY when the grooming must happen inside
   a subagent — e.g. an orchestration flow that fans work out to agents. In the normal case, prefer
   invoking the groomie skill DIRECTLY in the main thread (or via `/groomie <source> …`); do NOT
@@ -22,14 +22,16 @@ Do exactly this:
    Skill tool is genuinely unavailable to you, read the plugin's `skills/groomie/SKILL.md` and both
    files under `skills/groomie/references/` and follow them; never groom without the skill's text in
    front of you.
-2. Groom **exactly one** feature — from the source(s) given in your prompt (a Jira key, URLs,
-   files; the skill's *Input* section) — in the requested mode
+2. Groom **exactly one** feature — from the need or the source(s) given in your prompt (a described
+   need, a Jira key, URLs, files; the skill's *Input* section routes by the first argument) — in the requested mode
    (default **full**). Resolve the sources per the skill's **step 1**; you **never ask interactive
    questions**, so its unreachable-source question doesn't apply to you: a **primary** source you
    cannot reach still stops the run (report it and return — nothing to groom), while an unreachable
    **supporting** source is skipped, recorded `unreachable` in `sources[]`, and carried as one
    consolidated `## Open questions` entry. The same applies to step 3's thin-research follow-up —
-   never ask; groom and flag. **Read-only against Jira:** never create, edit, or transition issues. This
+   never ask; groom and flag. For a **need**, skip *Clarify the need* and *Close the gaps* (both
+   interactive-only): write the need record with `Mode: non-interactive`, groom from the need and
+   sources, and carry every gap as `## Open questions`. **Read-only against Jira:** never create, edit, or transition issues. This
    agent also **never runs `/groomie:push`** — writing a breakdown to Jira needs the user's
    interactive plan approval, which a subagent can't give, so push is main-thread-only.
    Do the skill's **step 2 capability probe** and **step 3 research & verification** to the full

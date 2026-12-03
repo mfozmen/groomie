@@ -206,6 +206,35 @@ The same list lives in the JSON's `sources[]` (with `kind`/`status`/`primary`), 
 revise/tasks/re-grooms preserve. When the only source is the primary Jira issue, the section is
 omitted — the key says it already.
 
+## Starting from a need
+
+`/groomie store managers need campaign results per store` — no ticket. Groomie asks one batch of
+questions only the user can answer (never a technical fact — research finds those), then writes
+the record `per-store-campaign-results/per-store-campaign-results-need.md`:
+
+```markdown
+# Need: Per-store campaign results
+
+## Need
+store managers need campaign results per store
+
+## Clarifications
+- Who reads the results — store managers only, or regional managers too? → Store managers, own store only.
+- What decision do they make with them? → Whether to extend a running campaign in their store.
+- Is live data needed, or is yesterday's enough? → Yesterday's is fine.
+```
+
+The breakdown's `## Sources` then leads with the need:
+
+```markdown
+## Sources
+
+- [Need — Per-store campaign results](per-store-campaign-results-need.md) — primary
+```
+
+Research found nothing contradicting the answers, so there was no second round, and the plan
+has no `## Open questions`.
+
 ## Anti-patterns (what a groomed doc must never do)
 
 Calibration on a **backfill/migration** issue — one that copies existing data into a new store and

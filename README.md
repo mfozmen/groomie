@@ -10,10 +10,12 @@
 [![Security](https://sonarcloud.io/api/project_badges/measure?project=mfozmen_groomie&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=mfozmen_groomie)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=mfozmen_groomie&metric=coverage)](https://sonarcloud.io/summary/new_code?id=mfozmen_groomie)
 
-Turn a messy feature idea into a clean, sprint-ready backlog breakdown — as markdown.
+Describe what you need — or point at a messy ticket — and get a clean, sprint-ready backlog
+breakdown, as markdown.
 
 Groomie is a [Claude Code](https://docs.claude.com/en/docs/claude-code) plugin and an
-[OpenCode](https://opencode.ai) plugin. Point it at
+[OpenCode](https://opencode.ai) plugin. Tell it the **need** in plain words and it asks what only
+you can answer, researches the rest, and plans the work. Or point it at
 one badly-written, single-feature idea — a Jira issue, a Confluence page, a PRD link, a file,
 or several of these at once (vague, over-stuffed, no acceptance criteria)
 — and it recovers the real feature underneath, researches it as deeply as your environment
@@ -495,6 +497,20 @@ Use the absolute path if the clone lives outside the project. The commands are t
 family described below (for example `/groomie`, `/groomie:full`, `/groomie:stories`).
 
 ## Usage
+
+**Start from a need.** Describe what you want in plain text; Groomie asks you a short batch of
+questions only you can answer (who it's for, why, where the scope ends), researches the code and
+any sources you add, asks once more if research turns up a contradiction or gap, then plans the
+work — with no open questions unless you choose to defer one:
+
+```
+/groomie store managers need campaign results per store
+/groomie:stories store managers need campaign results per store PROJ-9   # plus a supporting ticket
+```
+
+The need and your answers are saved next to the breakdown (`<ID>/<ID>-need.md`) so `revise` and
+`tasks` keep using them. **Or start from a source** — if the first argument is a Jira key, a URL or
+a file, Groomie grooms it exactly as before:
 
 ```
 /groomie PROJ-123            # full breakdown (default): epic + stories + tasks

@@ -426,7 +426,10 @@ PRD / design docs (a PRD the user pasted ranks with the ticket's own linked docs
 referee) → the issue's comments and changelog (later comments beat a stale description) → web for
 external or standards claims. **A source never verifies itself** — the ticket doesn't, a Confluence
 page groomed as the primary source doesn't, and neither does another ticket that merely repeats it;
-a load-bearing claim needs a source other than the one asserting it.
+a load-bearing claim needs a source other than the one asserting it. **Exception — a need's
+decisions:** what the user decided in the need record (who it is for, the goal, scope boundaries,
+constraints, priorities) is authoritative and never verified; only its statements about existing
+systems or today's behaviour are claims.
 
 | Verdict | What the breakdown does |
 | --- | --- |
@@ -475,12 +478,32 @@ both readings; an unverifiable load-bearing claim names what could not be confir
 
 Groomie grooms from **one or more user-given sources** (SKILL.md's *Input*): the first is the
 **primary** source (defines the feature, names the breakdown), the rest are supporting evidence.
-A Jira issue is one kind of source, not a prerequisite.
+A Jira issue is one kind of source, not a prerequisite — and the default starting point is a
+**need** the user describes in plain text, which then is the primary source.
 
-**Kinds and identity.** `kind ∈ jira | confluence | web | file`. The breakdown's identity `<ID>` —
+**The need record.** A need groom writes `<ID>/<ID>-need.md` — the need as a source on disk, so
+revise/tasks reload it like any other:
+
+```markdown
+# Need: <short title>
+Mode: non-interactive   <!-- only when Clarify / Close the gaps were skipped (agent, subagent) -->
+
+## Need
+<the user's text, verbatim>
+
+## Clarifications
+- <question> → <answer>        <!-- both rounds (SKILL.md: Clarify the need, Close the gaps) -->
+
+## Deferred
+- <question the user chose to leave open>   <!-- omit the section when none -->
+```
+
+**Kinds and identity.** `kind ∈ jira | confluence | web | file | need`. The breakdown's identity `<ID>` —
 folder name, file names, and what `revise`/`tasks`/`push`/`review` resolve by — is decided by the
 **primary** source alone: a Jira-issue primary ⇒ its **key** — whether it was given as a bare key
 or as a Jira issue URL, the resolved key names the breakdown (a supporting Jira key never does);
+a **need** primary ⇒ a slug of a short (≤ 6 words) title Groomie derives from the need — the
+`# Need:` title above — by the slug rule that follows;
 anything else ⇒ a **slug of the primary source's title** — its document title or first
 heading, falling back to the file-name stem or the URL's last path segment when it has neither:
 strip markup, lowercase, non-alphanumerics → single hyphens, trim leading/trailing
@@ -492,7 +515,12 @@ hyphens, cap at ~40 chars without cutting mid-word (`Checkout Redesign — Phase
 differs (don't fork a duplicate; check existing `*/*-groomed.json` files — and any legacy flat
 `*-groomed.json` — for a matching primary `sources[]` ref before creating
 a new folder; a legacy JSON with no `sources[]` at all matches by its `issueKey` instead —
-pre-multi-source breakdowns were always Jira-primary). The check is **best-effort, like everything else in the skill**: it is the
+pre-multi-source breakdowns were always Jira-primary). A **need** primary's ref is its need file,
+so the same match applies; a new need whose slug hits an existing need folder is the **same**
+breakdown only when that file's `## Need` text says the same thing — otherwise it is a slug
+collision (below). Because a retyped need can derive a different title, the need flow first
+compares against every `*/*-need.md` one level deep (SKILL.md step 1), not only the slug's folder;
+a reused need file keeps its `## Clarifications` and `## Deferred`. The check is **best-effort, like everything else in the skill**: it is the
 one-level glob above in the working directory, never a recursive sweep of a large tree — and
 when no match turns up, creating a fresh folder is the correct outcome, not a failure.
 Conversely, a slug collision with a **different** primary ref is a different
@@ -522,11 +550,13 @@ ref itself) linked to the ref, unreachable/skipped ones marked as such:
 
 - [PROJ-123 — Bulk export for saved views](https://…/browse/PROJ-123) — primary
 - [Checkout Redesign PRD](https://…/wiki/…) 
+<!-- a need primary instead: - [Need — Per-store campaign results](per-store-campaign-results-need.md) — primary -->
 - https://…/spec.pdf — unreachable (401), assumptions listed under Open questions
 ```
 
 It sits **after `## Open questions`, before `## Diagram`**, and is **omitted** when the only
-source is the primary Jira issue — the document's key already says that. The full resolved list
+source is the primary Jira issue — the document's key already says that (a need primary is
+never omitted). The full resolved list
 (including that case) always lives in the JSON's `sources[]` (see *JSON graph output*), which is
 what `revise`/`tasks` reload — **they preserve and extend `sources[]`**, so a source the user gave
 once keeps informing every later run.
@@ -790,7 +820,8 @@ Rules:
   panel title and older tooling reads it.
 - **`sources[]`** records every resolved source: `ref` (the key / URL / path as given), `kind`,
   `status`, optional `title`, `primary: true` on the first source, and an optional `note` (e.g. the
-  failure reason). Data only — like `jira`, it is ignored by `check-graph.mjs` and the visualizer —
+  failure reason). A need primary is `{ "ref": "<ID>/<ID>-need.md", "kind": "need", "title":
+  "<short title>", "status": "used", "primary": true }`. Data only — like `jira`, it is ignored by `check-graph.mjs` and the visualizer —
   and it is **preserved and extended** by revise/tasks **and by a fresh re-groom of the same
   `<ID>`** (which also carries the `jira` ledger forward unchanged — see SKILL.md step 5), never
   dropped.

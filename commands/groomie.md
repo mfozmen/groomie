@@ -1,5 +1,5 @@
 ---
-description: "Groom a messy single-feature idea — a Jira issue, Confluence page, URL, or file — into an epic / user-story / technical-task breakdown as markdown. Usage: /groomie <source> [<source> …] (full) · /groomie:stories <source> …"
+description: "Plan the work for a need you describe — or groom a Jira issue, Confluence page, URL, or file — into an epic / user-story / technical-task breakdown as markdown. Usage: /groomie <need | source> [<source> …] (full) · /groomie:stories <need | source> …"
 ---
 
 Groom a feature idea into a clean backlog breakdown. Arguments: `$ARGUMENTS`
@@ -21,7 +21,7 @@ For back-compat the `--full` / `--stories` flags in `$ARGUMENTS` still select th
 experimental development-only `--estimate` flag (full breakdown + a Fibonacci estimate per task)
 still works — do not surface `--estimate` to end users.
 
-`$ARGUMENTS` may carry **one or more sources** — a Jira issue key, a Jira/Confluence URL, any URL,
+`$ARGUMENTS` may carry a **need** the user describes in plain text (the default starting point — the skill's *Input* section routes by the first argument) or **one or more sources** — a Jira issue key, a Jira/Confluence URL, any URL,
 or a local file path — plus optional free-text context; the first source is the primary one (the
 skill's *Input* section). A Jira issue is **not required**. Resolve every source (Jira via the
 Atlassian MCP when a Jira source is given), research the feature as deeply as this environment
@@ -30,4 +30,4 @@ allows, then **save the breakdown to `<ID>/<ID>-groomed.md`** (plus a machine-re
 per-breakdown folder named for the identity the skill fixes (the Jira key, or a slug of the primary
 source's title) — and print the markdown. Do not write anything back to Jira.
 
-If no source is present in `$ARGUMENTS`, ask the user for one before doing anything else.
+If `$ARGUMENTS` is empty, ask the user to describe the need before doing anything else.
