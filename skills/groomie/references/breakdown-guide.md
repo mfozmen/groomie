@@ -107,7 +107,11 @@ blocker). Bugs are QA-tested whether they are technical or not.
      ("campaign supervisor", "content owner") *looks* more precise than `user`, but if no
      source names it, it is invented vocabulary — worse, not better. When the source genuinely
      distinguishes actors, keep them distinct with generic names ("admin" authors a rule,
-     "user" applies it) — never collapse a real actor distinction into one `user`.
+     "user" applies it) — never collapse a real actor distinction into one `user`. **For an
+     internal-team audience the generic names are the team roles themselves** — `developer`,
+     `on-call engineer`, `support agent`, `data analyst` — they are as generic as `user` /
+     `admin` are for product users, not invented titles; pick the one whose behaviour the story
+     describes.
 
   At every tier the `<role>` must be an actual user of *our* product. The **end recipient /
   consumer of an outbound artifact is not our user** — never write a story from their point
@@ -368,8 +372,10 @@ How each section maps onto the rules above:
 - **Disciplines** — the vocabulary this org uses for `[Discipline]` prefixes; prefer these names.
   Outside them, infer per project as usual.
 - **Personas** — the org's canonical persona vocabulary for story `<role>`s (tier 1 of the
-  persona rule in *User stories*): pick the listed persona that best fits the actor. Absent, or
-  none fits, fall back to a role name the source actually uses, else generic `user`.
+  persona rule in *User stories*): pick the listed persona that best fits the actor — **only for
+  epics whose audience is the product's users**; an internal-tooling epic ignores this list.
+  Absent, or none fits, fall back to a role name the source actually uses, else the audience's
+  generic role (`user`, or `developer` / `on-call engineer` … for an internal audience).
 - **Documentation policy** — turns the *out-of-repo docs* exception (see Technical tasks) from a
   maybe into an explicit rule: when the epic produces the artifact the policy names (e.g. API specs)
   and the policy says "separate task", emit that out-of-repo docs task. In-repo docs still stay

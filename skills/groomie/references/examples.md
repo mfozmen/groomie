@@ -307,7 +307,9 @@ Grooming a "publish a new public REST endpoint" feature **with** this config vs.
   mapping never blocks or invents.
 
 The same pattern covers story roles: with a `## Personas` section (say `- Marketer` /
-`- Store Admin`), stories use the best-fitting listed persona (`As a marketer, I want …`).
+`- Store Admin`), stories of a **product-user** epic use the best-fitting listed persona (`As a
+marketer, I want …`); an internal epic (say, alerting for the platform team) ignores the list and
+uses the team's role (`As an on-call engineer, I am paged only …`).
 Without it, the role is a name the source actually uses — the ticket, its docs, or the roles
 the project's already-filed stories use (researched opportunistically) — else the generic
 `user`. Never an invented job title.

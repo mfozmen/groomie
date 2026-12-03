@@ -433,7 +433,8 @@ policy, granularity, Jira issue types, story title style) is what `/groomie:conf
 ```
 
 With this, a task whose work lands in a mapped repo gets the right `[Discipline]` from the map instead
-of a guess, story roles come from **your** persona vocabulary, your docs/granularity conventions are
+of a guess, story roles come from **your** persona vocabulary (for customer-facing epics — internal
+tooling uses the team's roles, like on-call engineer), your docs/granularity conventions are
 honored, `/groomie:push` files stories under your Jira's issue type, and output is written in your language. A repo you don't list still gets an inferred
 discipline — nothing breaks. Without a `## Personas` section, story roles are a name your tickets or already-filed stories
 actually use (Groomie checks the project's backlog opportunistically, when its research tools

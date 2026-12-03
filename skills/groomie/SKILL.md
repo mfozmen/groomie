@@ -475,7 +475,7 @@ can't run, skip the HTML — the `.md` (with its mermaid diagram, which renders 
 viewer) and the `.json` are the primary outputs and always ship.
 
 **Close the final message with the file paths.** The message ends — after the printed breakdown
-and the self-review line (step 6) — with a short closing block: the per-breakdown folder and the files
+, the self-review line (step 6) and the independent-review line (step 7) — with a short closing block: the per-breakdown folder and the files
 actually written (`.md`, `.json`, and the `.html` when produced — omit a line for a skipped file
 and say why it was skipped), plus the note that nothing was written to Jira. Paths appear **only**
 here, last, so the user never scrolls back up to find them:
@@ -519,10 +519,12 @@ breakdowns produced earlier. Never skip this step, and never present unreviewed 
 ### 7. Independent review (a reviewer that doesn't trust the groomer)
 
 Step 6 checks **shape** and is run by you, the author. Step 7 checks **content** with fresh eyes:
-dispatch the dedicated **`groomie-reviewer`** agent (never a general-purpose agent — it would
-review from its own idea of a good backlog) through the session's agent tool, with:
+dispatch the dedicated **`groomie-reviewer`** agent (registered as `groomie:groomie-reviewer` in
+Claude Code; never a general-purpose agent — it would review from its own idea of a good backlog)
+through the session's agent tool, with:
 
 ```
+Guide: $SKILL/references/breakdown-guide.md   (this skill's real base path substituted)
 Breakdown: <ID>/<ID>-groomed.md, <ID>/<ID>-groomed.json
 Primary: <ID>/<ID>-need.md | <the primary source ref>
 Sources: <supporting refs from sources[], or none>
@@ -536,24 +538,30 @@ sources and the code itself. It returns `### F<n>` findings (category `audience 
 unfounded | dependencies | placement | untestable`, target, severity, claim, evidence, fix) and a
 `Verdict:` line.
 
-**Skip it** — and put `Independent review: skipped — <reason>` in the closing block — when the
+**Skip it** — and say `Independent review: skipped — <reason>` just before the closing block — when the
 session has no agent tool, or when you are yourself running as a subagent (the `groomie` agent:
 agents can't dispatch agents). Never block the groom on it.
 
 **Triage every finding — trust neither side.** Check the finding's evidence yourself:
 - **Confirmed** ⇒ apply its fix.
-- **Wrong** (the evidence doesn't hold, or its target isn't a node in the breakdown) ⇒ reject it
-  with a one-line reason.
+- **Wrong** (the evidence doesn't hold, or it names an existing-node key that isn't in the
+  breakdown) ⇒ reject it with a one-line reason. `epic` / `E#` targets are valid, and a `missing`
+  finding may target a node that doesn't exist yet — confirming it adds that node with the next
+  free key.
 - **Needs the user** (a scope or priority call only they can make) ⇒ in an interactive need groom,
-  ask all of these in one batch (and record the answers in the need file); otherwise add each as
-  an `## Open questions` entry.
+  ask all of these in one batch, record the answers under the need file's `## Clarifications`, and
+  apply them in the same fix pass below; a "decide later" goes to `## Open questions` and the need
+  file's `## Deferred`. Otherwise (not an interactive need groom) add each as an
+  `## Open questions` entry.
 - A finding without evidence was already invalid — reject it as `no evidence`.
 
 Apply all confirmed fixes in **one pass** — md + json together, keys stable, the `jira` ledger
-untouched — regenerate the `.html`, re-run `check-graph.mjs`, and run the step 6 checklist on the
-changed nodes only. **No second review round.** Zero findings ⇒ change nothing.
+untouched — regenerate the `.html`, re-run `check-graph.mjs`, run the step 6 checklist on the
+changed nodes only, and **re-print the corrected markdown**. **No second review round.** Zero
+findings ⇒ change nothing.
 
-Report in the conversation (never a document section), just before the closing block:
+Report in the conversation (never a document section), just before the closing block — the skip
+line goes in the same place:
 
 ```
 Independent review: N findings — A fixed, B rejected, C asked
@@ -571,7 +579,8 @@ source in every flow below — reload it, never re-run *Clarify the need*.) When
 user instead wants to **change what a previous run produced** — "split T3 into two", "remove S2",
 "add a `[Frontend]` task for the empty-state", "the epic's business value is wrong, it's X" — invoked
 as `/groomie:revise <ID> <change>` or just phrased as an edit to an existing breakdown, do a
-**targeted edit** instead of re-grooming. Do NOT run steps 1–6 (step 7 below carries the
+**targeted edit** instead of re-grooming. Do NOT run steps 1–7 — no independent review after a
+revise (step 7 below carries the
 self-review layer for a revise); run this:
 
 1. **Resolve the target + change.** Get the breakdown id and the natural-language change. Locate the
@@ -680,7 +689,7 @@ three files — not a fresh groom. Do NOT run steps 1–6; run this:
    if `node` can't run) and the **prose checklist** (`references/review-checklist.md`) over the
    **added tasks** and any section rewritten, one bounded fix pass. Then print a short summary
    (`added T# — <title>  blocks S# …`, plus anything the step-3 verification flagged) followed by the
-   updated markdown, then run **step 7** (*Independent review*) with `Scope:` = the added task
+   updated markdown, then run **the fresh groom's step 7** (*Independent review*) with `Scope:` = the added task
    keys and the stories they block, and **end with the standard closing block** (step 5): the
    resolved location's file paths last, plus the nothing-written-to-Jira note.
 

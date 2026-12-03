@@ -14,6 +14,8 @@ the sources and the code; a statement in the breakdown is a claim to check, neve
 
 ## Inputs (in your prompt)
 
+- `Guide:` the path to the groomie skill's `references/breakdown-guide.md` — read **this** file,
+  never a copy you find elsewhere (plugin caches hold older versions).
 - `Breakdown:` the `<ID>-groomed.md` and `<ID>-groomed.json` paths.
 - `Primary:` the need file (`<ID>-need.md`) or the primary source ref (Jira key, URL, file).
 - `Sources:` the supporting source refs (may be empty).
@@ -26,7 +28,7 @@ You get **no** research notes from the groomer, on purpose.
 
 ## Read first
 
-1. The groomie skill's `references/breakdown-guide.md` — *User stories* (including the
+1. The `Guide:` file — *User stories* (including the
    **audience** and persona rules) and *Technical tasks*. Judge against those rules, not your own
    idea of a good backlog.
 2. The primary source / need file, then the supporting sources (Jira via the Atlassian MCP when
