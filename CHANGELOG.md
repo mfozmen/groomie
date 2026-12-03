@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.0](https://github.com/mfozmen/groomie/compare/v1.4.0...v1.5.0) (2026-12-03)
+
+### Features
+
+* independent reviewer agent and audience analysis ([#69](https://github.com/mfozmen/groomie/issues/69)) ([6dee53a](https://github.com/mfozmen/groomie/commit/6dee53a467407411656ce24efb53307550803b23))
+
 ## [1.4.0](https://github.com/mfozmen/groomie/compare/v1.3.0...v1.4.0) (2026-12-03)
 
 ### Features
