@@ -607,12 +607,9 @@ link. (Breakdowns first pushed with the old `source-as-epic` mode keep updating 
 already own.) On the first push it confirms the target project once (your source issue's project is the
 default; with no Jira source it simply asks which project to use) and remembers it.
 
-The pushed **epic carries the dependency map**: its description ends with a `### Dependency map`
-section — the same blocker graph as the breakdown, as a mermaid diagram — so the map lives on the
-epic itself and is refreshed on every push. It renders as a diagram where your Jira supports mermaid
-(a rendering app), and as a readable code block otherwise. (The interactive `.html` visualizer can't
-be embedded in Jira — the Atlassian MCP has no way to attach a file or image — so the map ships as
-text that always survives.)
+The pushed epic's description is just its description and business value — the dependencies live in
+Jira as the `Blocks` links between the issues, so no diagram is added to the epic (a re-push removes
+one an older Groomie version added).
 
 ## What the output looks like
 
